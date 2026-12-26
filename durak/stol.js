@@ -1,6 +1,5 @@
 /* Padshax Games: menyu, stollar, botlar va do'stlar bilan o'yin. Qoidalar oyin.js, o108.js, taxta.js ichida. Ikki xil o'yin: botlar bilan (shu telefonda) va do'stlar bilan (onl: stolni server boshqaradi, men doim 0-joydaman). */
 (()=>{
-if(!OCHIQ) return;
 const K=Kozyol, G=O108, $=id=>document.getElementById(id), T=window.Telegram&&window.Telegram.WebApp;
 const MEN=0, SAQLAR={kozyol:"kozyol:1","108":"108:1",shashka:"shashka:1",shaxmat:"shaxmat:1"}, NOMI={kozyol:"Kozyol","108":"108",shashka:"Shashka",shaxmat:"Shaxmat"}, BOT=["Sardor","Zafar","Jasur"];
 const NOM={S:"qarg'a",C:"chillik",D:"g'isht",H:"toppon"}, QN={J:"valet",Q:"dama",K:"qirol",A:"tuz"};
@@ -287,7 +286,7 @@ function qaytarT(){ if(!o.tarix||!o.tarix.length||o.tugadi) return; tit(); fikrI
 function qadamT(){
   if(!o||onl) return; if(o.tugadi) return keyin(700,natijaT); if(o.navbat===MEN) return;
   const id=++fikrId, bosh=Date.now(), x={id,tur:o.tur,h:o.h,d:o.daraja||2}, tayyor=m=>{ if(id!==fikrId||!bT()||onl||o.tugadi||!m) return; keyin(Math.max(0,520-(Date.now()-bosh)),()=>{ if(id!==fikrId||!bT()||o.navbat===MEN) return; Taxta.harakat(o,1,{t:"yur",y:m.y,p:m.p}); if(o.oxirgi.o.length&&o.tur==="shaxmat") botGap(1); saqla(); chizT(); qadamT(); }); };
-  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=11"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
+  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=12"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
 }
 const farzinTanla=l=>new Promise(ok=>{ const q=el("div","otq farz"), rang=o.oq===MEN?1:-1; q.append(...l.map(p=>{ const b=el("button"); b.innerHTML=Doska.rasm("shaxmat",p*rang); b.setAttribute("aria-label",["","","ot","fil","rux","farzin"][p]); b.onclick=()=>{ yop(); ok(p); }; return b; })); oyna(el("h2","","Piyoda nimaga aylansin?"),q,tugma("← Orqaga",()=>{ yop(); ok(0); })); oynaTur="savol"; savolYoq=()=>ok(0); });
 function natijaT(){
@@ -461,8 +460,11 @@ function orqaga(){
     if(o&&o.tugadi&&(bT()||(b108()?tamom108():K.kozyollar(o).length))){ o=null; saqla(); return menyu(); }
     return sorov("Rostdan chiqasizmi?","O'yin saqlanadi, keyin davom ettirasiz.",menyu,"Menyuga chiqish",()=>{ molVaqti=false; qadam(); });
   }
-  sorov("Rostdan chiqasizmi?","Padshax Games yopiladi.",()=>{ if(T&&T.initData){ try{ T.disableClosingConfirmation(); }catch(e){} T.close(); } else location.href="/"; },"Chiqish");
+  if(!TGDA) return void(location.href="/");
+  sorov("Rostdan chiqasizmi?",SAYTDAN?"Almex saytiga qaytasiz.":"Padshax Games yopiladi.",()=>{ if(SAYTDAN) location.href="/"; else if(T&&T.initData){ try{ T.disableClosingConfirmation(); }catch(e){} T.close(); } else location.href="/"; },"Chiqish");
 }
+// oddiy brauzerda do'stlar bilan o'ynab bo'lmaydi: kimligini Telegram tasdiqlaydi
+function telegramda(){ const a=el("a","btn asosiy havola","Telegramda ochish"); a.href=`https://t.me/${BOTIM}?startapp`; a.target="_blank"; a.rel="noopener"; oyna(el("h2","","Do'stlar bilan Telegramda"),el("p","","Do'st chaqirish, ovozli chat va reyting @PadshaxGame botida ishlaydi. Bot bilan shu yerda ham o'ynayverasiz."),a,tugma("← Orqaga",yop)); }
 /* sozlamalar va reyting */
 function sozOyna(){
   tit(); const q=(k,m,p,f)=>{ const e=el("button","kalit"), d=el("div"); e.type="button"; e.setAttribute("role","switch"); const h=()=>e.setAttribute("aria-checked",!!soz[k]); h(); d.append(el("b","",m),el("span","",p)); e.append(d,el("i")); e.onclick=()=>{ soz[k]=!soz[k]; Tovush.saqla(); h(); f&&f(); tit(); chal("bos"); }; return e; };
@@ -492,13 +494,14 @@ function turTanla(t){
   try{ localStorage.setItem("oyin:tur",t); }catch(e){}
 }
 document.querySelectorAll("[data-tur]").forEach(b=>b.onclick=()=>{ tit(); turTanla(b.dataset.tur); menyu(); });
-let songgi="kozyol"; try{ const x=localStorage.getItem("oyin:tur"); if(NOMI[x]) songgi=x; }catch(e){} turTanla(songgi);
+let songgi="kozyol"; try{ const x=localStorage.getItem("oyin:tur"); if(NOMI[x]) songgi=x; }catch(e){} if(NOMI[TUR0]) songgi=TUR0; turTanla(songgi);
 $("nech").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; tit(); if(turT()) tanD=+b.dataset.x; else tanN=+b.dataset.x; nechChiz(); };
 $("botlar").onclick=()=>{ tit(); turT()?darajaOyna():boshla(tanN); };
-$("dost").onclick=()=>{ tit(); o=null; sora({t:"och",n:turT()?2:tanN,tur,daq:tanD}); };
+$("dost").onclick=()=>{ tit(); if(!TGDA) return telegramda(); o=null; sora({t:"och",n:turT()?2:tanN,tur,daq:tanD}); };
 $("davom").onclick=ochStol; $("qoidaOch").onclick=qoida; $("tokenOch").onclick=tokenOyna;
 if(T&&T.initData) try{ T.BackButton.show(); T.BackButton.onClick(orqaga); T.setHeaderColor("#0b1512"); T.setBackgroundColor("#0b1512"); T.enableClosingConfirmation(); }catch(e){}
 if(T&&T.initData) Tovush.toliq();
+$("reyting").hidden=!TGDA;
 $("reyting").onclick=()=>{ tit(); sora({t:"reyting"}); };
 for(const b of document.querySelectorAll("[data-soz]")) b.onclick=sozOyna;
 addEventListener("resize",()=>{ if(o&&!$("oyin").hidden&&!bT()) chizQol(); });

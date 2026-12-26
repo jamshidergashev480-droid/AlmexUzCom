@@ -6,7 +6,6 @@ body{ background:var(--bg); color:var(--tx); font:16px/1.4 system-ui,-apple-syst
 button,a{ font:inherit; color:inherit; cursor:pointer; text-decoration:none; border:0; background:none; touch-action:manipulation; }
 :focus-visible{ outline:3px solid var(--sariq); outline-offset:2px; }
 [hidden]{ display:none!important; }
-#yopiq{ display:none; } .yopiq #yopiq{ user-select:text; -webkit-user-select:text; display:block; line-height:1.8; padding:35vh 20px 0; text-align:center; } #yopiq a{ display:inline-flex; align-items:center; margin-top:16px; } .yopiq .ekran{ display:none!important; }
 .ekran{ height:100vh; height:100dvh; height:var(--tg-viewport-height,100dvh); display:flex; flex-direction:column; max-width:1100px; margin:0 auto; }
 #menyu,#kutish{ max-width:520px; }
 header{ flex:none; display:flex; align-items:center; gap:10px; margin:8px 12px; min-height:44px; }
@@ -198,3 +197,4 @@ svg.tosh.oq{ fill:#fbf4e2; stroke:#a89a78; } svg.tosh.qo{ fill:#a5222c; stroke:#
 @media (min-width:700px) and (min-height:680px){ .doska{ width:100%; max-width:760px; margin:0 auto; } .olg svg{ width:28px; height:28px; } .soat{ font-size:26px; min-width:100px; } }
 .gear2{ display:none; width:44px; height:44px; } .gear2 circle{ fill:#0c2720; } .taxtali .gear2{ display:grid; }
 #kSar{ font-size:26px; }
+.havola{ display:flex; align-items:center; justify-content:center; }

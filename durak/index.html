@@ -3,21 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="robots" content="noindex">
-<title>Padshax Games</title>
+<title>Kozyol, 108, shashka va shaxmat — Padshax Games</title>
+<meta name="description" content="Kozyol, 108, shashka va shaxmatni do'stlaringiz yoki bot bilan bepul o'ynang. Telegramda ovozli chat, reaksiyalar va reyting bilan.">
+<meta property="og:title" content="Padshax Games: kozyol, 108, shashka, shaxmat">
+<meta property="og:url" content="https://almexuz.com/durak/">
 <meta name="theme-color" content="#0b1512">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="stol.css?v=11">
+<link rel="stylesheet" href="stol.css?v=12">
 <script>
-// Telegram ichida hammaga ochiq.
-const TGU=window.Telegram?.WebApp?.initDataUnsafe||{};
-const TAKLIF=/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param:"";   // do'st yuborgan stol havolasi
-const OCHIQ=!!TGU.user;
-if(!OCHIQ) document.documentElement.classList.add("yopiq");
+// Uch xil kirish: @PadshaxGame boti, Almex sayti Telegram ichida, oddiy brauzer (faqat botlar bilan)
+const TGU=window.Telegram?.WebApp?.initDataUnsafe||{}, TGDA=!!TGU.user, TUR0=new URLSearchParams(location.search).get("o")||"", SAYTDAN=!!TUR0||!TGDA;
+const TAKLIF=!SAYTDAN&&/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param:"";   // do'st yuborgan stol havolasi
 </script>
 </head>
 <body>
-<div id="yopiq"><p>O'yin Telegram ichida ochiladi</p><a class="btn asosiy" href="https://t.me/PadshaxGame">@PadshaxGame</a></div>
 
 <div id="menyu" class="ekran">
   <header><button class="back" data-orqaga>← Orqaga</button></header>
@@ -83,12 +82,12 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
 <div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
 <script src="/tg.js"></script>
-<script src="oyin.js?v=11"></script>
-<script src="o108.js?v=11"></script>
-<script src="taxta.js?v=11"></script>
-<script src="doska.js?v=11"></script>
-<script src="tovush.js?v=11"></script>
-<script src="davra.js?v=11"></script>
-<script src="stol.js?v=11"></script>
+<script src="oyin.js?v=12"></script>
+<script src="o108.js?v=12"></script>
+<script src="taxta.js?v=12"></script>
+<script src="doska.js?v=12"></script>
+<script src="tovush.js?v=12"></script>
+<script src="davra.js?v=12"></script>
+<script src="stol.js?v=12"></script>
 </body>
 </html>
