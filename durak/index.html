@@ -9,9 +9,11 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="stol.css">
 <script>
-// sinov davri: sahifa faqat egasiga ochiladi (Dasturxondagi kabi)
+// sinov davri: sahifa faqat egasiga va u yuborgan stol havolasi bilan ochiladi (serverda ham tekshiriladi)
 const EGASI=[7045637579];
-const OCHIQ=EGASI.includes(window.Telegram?.WebApp?.initDataUnsafe?.user?.id);
+const TGU=window.Telegram?.WebApp?.initDataUnsafe||{}, MENEGA=EGASI.includes(TGU.user?.id);
+const TAKLIF=/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param:"";   // egasi yuborgan stol havolasi
+const OCHIQ=MENEGA||!!(TAKLIF&&TGU.user);
 if(!OCHIQ) document.documentElement.classList.add("yopiq");
 </script>
 </head>
@@ -24,16 +26,29 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
     <div class="yelpigich" id="yelpigich" aria-hidden="true"></div>
     <h1>Kozyol</h1>
     <p class="izoh">4 tadan suziladi, 12 ga yetgan kozyol bo'ladi.</p>
-    <button class="btn asosiy" id="davom" hidden>Davom ettirish</button>
-    <div class="tanlov">
-      <button class="btn" data-n="2"><b>2 kishi</b><span>yakkama-yakka</span></button>
-      <button class="btn" data-n="3"><b>3 kishi</b><span>har kim o'ziga</span></button>
-      <button class="btn" data-n="4"><b>4 kishi</b><span>2 ga 2, sherik bilan</span></button>
+    <div class="nech" role="group" aria-label="Necha kishi">
+      <button data-n="2"><b>2</b> kishi<span>yakkama-yakka</span></button>
+      <button data-n="3"><b>3</b> kishi<span>har kim o'ziga</span></button>
+      <button data-n="4"><b>4</b> kishi<span>2 ga 2</span></button>
     </div>
+    <button class="btn asosiy" id="dost">Do'stlar bilan</button>
+    <button class="btn" id="botlar">Botlar bilan</button>
+    <button class="btn" id="davom" hidden>Davom ettirish</button>
     <div class="past">
       <button class="yengil" id="qoidaOch">Qoidalar</button>
       <a class="yengil" href="ovoz.html">Ovoz sinovi</a>
     </div>
+  </main>
+</div>
+
+<div id="kutish" class="ekran" hidden>
+  <header><button class="back" data-orqaga>← Orqaga</button></header>
+  <main class="w">
+    <h1 id="kSar">Stol</h1>
+    <p class="izoh" id="kIzoh"></p>
+    <div id="kJoy" class="kjoy"></div>
+    <button class="btn asosiy" id="taklif">Do'stni chaqirish</button>
+    <button class="btn" id="boshla">Boshlash</button>
   </main>
 </div>
 
@@ -55,6 +70,7 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
   </div>
 </div>
 
+<div id="aloqa" class="aloqa" role="status" hidden>Serverga ulanyapti</div>
 <div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
 <script src="/tg.js"></script>

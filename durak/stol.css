@@ -21,10 +21,17 @@ header{ flex:none; display:flex; align-items:center; gap:10px; margin:8px 12px; 
 .yelpigich .karta{ position:absolute; left:50%; top:16px; width:84px; margin-left:-42px; transform-origin:50% 135%; }
 h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .izoh{ color:var(--mu); text-align:center; margin:8px 0 22px; }
-#davom{ width:100%; margin-bottom:12px; }
-.tanlov{ display:grid; gap:10px; }
-.tanlov .btn{ display:flex; align-items:center; justify-content:space-between; min-height:60px; }
-.tanlov span{ color:var(--mu); font-weight:500; font-size:15px; }
+.w>.btn{ width:100%; margin-top:10px; flex:none; }
+.nech{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:8px; }
+.nech button{ min-height:78px; border-radius:16px; background:var(--tugma); font-weight:650; border:2px solid transparent; padding:6px 2px; }
+.nech b{ font-size:21px; } .nech span{ display:block; font-size:12.5px; font-weight:500; color:var(--mu); }
+.nech [aria-pressed=true]{ border-color:var(--sariq); background:#2b473e; }
+.kjoy{ display:grid; gap:8px; margin-bottom:12px; }
+.kjoy>*{ display:flex; align-items:center; gap:12px; min-height:62px; padding:8px 14px; border-radius:16px; background:var(--tugma); text-align:left; width:100%; }
+.kjoy .rasm{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; flex:none; font-weight:800; font-size:18px; background:#0c2720; }
+.kjoy b{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .kjoy div:last-child{ min-width:0; } .kjoy span{ font-size:14px; color:var(--mu); }
+.kjoy .bosh{ background:none; border:2px dashed #35564b; }
+.aloqa{ position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:#7d1f2a; color:#fff; border-radius:16px; padding:9px 16px; font-weight:650; font-size:15px; white-space:nowrap; z-index:12; }
 .past{ display:flex; justify-content:center; gap:8px; margin-top:16px; }
 .yengil{ min-height:44px; padding:10px 16px; color:var(--mu); font-weight:600; }
 
@@ -40,8 +47,8 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .joy{ position:absolute; display:flex; flex-direction:column; align-items:center; gap:2px; width:68px; text-align:center; }
 .joy .rasm{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:19px; background:#0c2720; border:3px solid transparent; }
 .joy.navbat .rasm{ border-color:var(--sariq); }
-.joy b{ font-size:14px; line-height:1.15; } .joy span{ font-size:12px; line-height:1.15; color:#c5d8cf; }
-.joy[data-j=tepa]{ left:50%; top:8px; transform:translateX(-50%); }
+.joy b{ font-size:14px; line-height:1.15; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .joy.uzoq{ opacity:.55; } .joy span{ font-size:12px; line-height:1.15; color:#c5d8cf; }
+.joy[data-j=tepa]{ width:126px; left:50%; top:8px; transform:translateX(-50%); }
 .joy[data-j=chap]{ left:1px; top:60%; transform:translateY(-50%); }
 .joy[data-j=ong]{ right:1px; top:60%; transform:translateY(-50%); }
 .koloda{ position:absolute; left:14px; top:12px; display:flex; align-items:flex-start; }
@@ -100,3 +107,4 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
 .oyna ol+.btn{ position:sticky; bottom:-20px; margin-bottom:0; box-shadow:0 0 0 12px #162822; }
 @media (max-width:345px){ .tashlam:has(.karta:nth-child(3)){ --k:36px; } }
+.w{ justify-content:safe center; }
