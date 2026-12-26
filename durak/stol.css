@@ -114,7 +114,7 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .oyna .xatom{ min-height:22px; color:#ffb3aa; }
 
 .turlar{ display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#10231d; border-radius:20px; padding:5px; }
-.turlar button{ min-height:58px; border-radius:16px; font:800 21px/1 Unbounded,system-ui,sans-serif; color:var(--mu); }
+.turlar button{ min-height:54px; border-radius:16px; font:750 18px/1 Unbounded,system-ui,sans-serif; color:var(--mu); }
 .turlar [aria-pressed=true]{ background:#2b473e; color:var(--tx); }
 /* 108 */
 .uyum{ position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); display:flex; gap:16px; align-items:center; --k:74px; }
@@ -142,7 +142,7 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .dum svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; grid-area:1/1; } .dum:active{ transform:scale(.93); }
 .gear{ position:absolute; right:10px; top:10px; } .gear circle{ fill:#0c2720; }
 .stol .asbob>.dum{ position:absolute; bottom:10px; z-index:3; } .stol .mik{ left:10px; } .stol .reakb{ right:10px; } .stol .yozb{ right:64px; }
-#kQator .asbob{ position:relative; display:flex; justify-content:center; gap:12px; margin:2px 0 8px; }
+.qatorli .asbob{ position:relative; display:flex; justify-content:center; gap:12px; margin:2px 0 8px; }
 .mik.yoniq{ background:#1f9d5c; border-color:#7be0a8; color:#fff; } .mik.yoniq .kes{ display:none; } .mik.gap{ box-shadow:0 0 0 5px rgba(80,220,140,.4); }
 .soni{ position:absolute; right:-3px; top:-4px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#e0353f; color:#fff; font:700 12px/20px system-ui,sans-serif; }
 .reako{ position:absolute; right:10px; bottom:64px; z-index:6; display:grid; grid-template-columns:repeat(4,50px); gap:2px; background:#0c2720; border:1px solid #2f6552; border-radius:20px; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.45); animation:puf .16s; }
@@ -172,3 +172,29 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
   .tashlam[data-j=tepa]{ top:150px; } .tashlam[data-j=chap]{ left:170px; } .tashlam[data-j=ong]{ right:170px; } .voq{ top:150px; font-size:17px; } .holat{ font-size:17px; } .yol{ max-width:520px; }
   .dum{ width:54px; height:54px; } .stol .asbob>.dum{ bottom:22px; } .stol .mik{ left:24px; } .stol .reakb,.gear{ right:24px; } .gear{ top:22px; } .stol .yozb{ right:90px; } .stol .reako{ right:24px; bottom:90px; } .amal{ max-width:560px; margin-left:auto; margin-right:auto; } .uch{ font-size:58px; }
 }
+
+/* shaxmat va shashka */
+.yelpigich .katD{ position:absolute; left:50%; top:22px; width:104px; } .katD svg{ display:block; width:100%; }
+.doska{ display:none; } .taxtali .doska{ flex:1; min-height:0; display:flex; flex-direction:column; padding:0 8px calc(10px + env(safe-area-inset-bottom,0px)); } .taxtali .stol,.taxtali .qolqism{ display:none; }
+.taxtaO{ flex:1; min-height:0; container-type:size; display:grid; place-items:center; }
+.taxta{ position:relative; width:min(100cqw,100cqh); aspect-ratio:1; border-radius:10px; overflow:hidden; box-shadow:0 0 0 4px #2a6a55,0 10px 30px rgba(0,0,0,.4); touch-action:none; }
+.kat{ position:absolute; inset:0; display:grid; grid-template:repeat(8,1fr)/repeat(8,1fr); } .k{ position:relative; background:#ece4cd; } .k.q{ background:#5b8f74; }
+.k i{ position:absolute; font:700 clamp(9px,2.6cqw,14px)/1 system-ui,sans-serif; color:#4d7f66; } .k.q i{ color:#ece4cd; } .raq{ left:3px; top:3px; } .har{ right:3px; bottom:3px; }
+.k.oxir{ background:#e9d873; } .k.q.oxir{ background:#b3ae48; } .k.tan{ background:#f0c14b!important; } .k.shox{ background:radial-gradient(circle,#ff5a4d 25%,#d9463a 60%,#b23a30)!important; }
+.k.nish::after{ content:""; position:absolute; inset:34%; border-radius:50%; background:rgba(16,40,31,.42); } .k.nishu::after{ content:""; position:absolute; inset:5%; border-radius:50%; border:clamp(3px,1.1cqw,7px) solid rgba(200,40,40,.72); } .k.shart{ box-shadow:inset 0 0 0 3px #f0c14b; }
+.ust{ position:absolute; inset:0; } .dona{ position:absolute; left:0; top:0; width:12.5%; height:12.5%; transition:transform .2s cubic-bezier(.3,.7,.3,1); will-change:transform; } .dona.sur{ transition:none; z-index:3; filter:drop-shadow(0 6px 6px rgba(0,0,0,.4)); } .dona.urildi{ opacity:0; transition:opacity .2s .05s; z-index:0; }
+.dona svg{ display:block; width:100%; height:100%; } svg.oq,svg.qo{ stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; }
+svg.oq{ fill:#fffdf6; stroke:#2a2a2a; } svg.qo{ fill:#2f3137; stroke:#0c0d0f; } svg.oq .chz{ fill:none; stroke:#2a2a2a; } svg.qo .chz{ fill:none; stroke:#c9ccd4; } svg.oq .koz{ fill:#2a2a2a; stroke:none; } svg.qo .koz{ fill:#e6e8ee; stroke:none; } svg.qo{ paint-order:stroke; }
+svg.tosh.oq{ fill:#fbf4e2; stroke:#a89a78; } svg.tosh.qo{ fill:#a5222c; stroke:#5d0f16; } .tosh .hal{ fill:none; stroke-width:1.3; } .tosh.qo .hal{ stroke:#d9626a; } .tosh .soya{ stroke:none; fill:rgba(0,0,0,.35); } .tosh .toj{ fill:#f0c14b; stroke:#7a5a10; stroke-width:1.2; }
+.oyn{ flex:none; display:flex; align-items:center; gap:10px; min-height:54px; padding:4px 6px; } .oyn .rasm{ width:42px; height:42px; border-radius:50%; background:#0c2720; border:3px solid transparent; font-weight:800; font-size:17px; flex:none; display:grid; place-items:center; } .oyn.navbat .rasm{ border-color:var(--sariq); } .oyn.uzoq .rasm{ opacity:.5; }
+.ot{ min-width:0; } .ot b{ display:block; font-size:16px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .ot span{ display:block; font-size:13px; color:var(--mu); white-space:nowrap; min-height:18px; } .navbat .ot span{ color:var(--sariq); }
+.olg{ flex:1; min-width:0; display:flex; justify-content:flex-end; align-items:center; overflow:hidden; } .olg svg{ width:20px; height:20px; flex:none; } .olg svg+svg{ margin-left:-9px; } .olg b{ margin-left:5px; } .olg svg.qo{ stroke:#8d929e; }
+.soat{ flex:none; min-width:78px; text-align:center; font:750 21px/1 system-ui,sans-serif; font-variant-numeric:tabular-nums; background:var(--tugma); color:var(--mu); border-radius:12px; padding:10px 8px; } .navbat .soat{ background:var(--qog); color:var(--qora); } .navbat .soat.oz{ background:#e0353f; color:#fff; }
+.dpast{ flex:none; display:flex; align-items:center; gap:10px; margin-top:4px; } .dpast .amal{ flex:1; margin:0!important; max-width:none!important; } .dpast .btn{ font-size:15px; padding:0 6px; } #dQator .asbob{ position:relative; display:flex; gap:7px; } #dQator .reako{ right:auto; left:0; bottom:56px; }
+.farz{ grid-template-columns:repeat(4,1fr); } .farz button{ height:74px; background:#7da78f; } .farz svg{ width:60px; height:60px; margin:auto; display:block; }
+.hisobK{ display:flex; justify-content:center; align-items:baseline; gap:16px; margin:16px 0 4px; } .hisobK b{ font:800 30px/1 Unbounded,system-ui,sans-serif; } .hisobK span{ color:var(--mu); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hisobK span:first-child{ text-align:right; }
+@media (max-height:780px){ .yelpigich{ height:104px; margin-bottom:10px; } .yelpigich .karta{ width:56px; margin-left:-28px; top:8px; } .yelpigich .katD{ width:80px; top:10px; } .turlar button{ min-height:48px; } .nech button{ min-height:70px; } .izoh{ margin:6px 0 12px; } }
+@media (max-height:640px){ .yelpigich{ display:none; } .oyn{ min-height:48px; padding:2px 6px; } }
+@media (min-width:700px) and (min-height:680px){ .doska{ width:100%; max-width:760px; margin:0 auto; } .olg svg{ width:28px; height:28px; } .soat{ font-size:26px; min-width:100px; } }
+.gear2{ display:none; width:44px; height:44px; } .gear2 circle{ fill:#0c2720; } .taxtali .gear2{ display:grid; }
+#kSar{ font-size:26px; }
