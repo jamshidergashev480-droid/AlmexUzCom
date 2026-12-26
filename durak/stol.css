@@ -17,7 +17,7 @@ header{ flex:none; display:flex; align-items:center; gap:10px; margin:8px 12px; 
 
 /* menyu */
 .w{ flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; justify-content:center; padding:0 18px calc(18px + env(safe-area-inset-bottom,0px)); }
-.yelpigich{ position:relative; height:158px; margin-bottom:20px; }
+.yelpigich{ position:relative; flex:none; height:158px; margin-bottom:22px; }
 .yelpigich .karta{ position:absolute; left:50%; top:16px; width:84px; margin-left:-42px; transform-origin:50% 135%; }
 h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .izoh{ color:var(--mu); text-align:center; margin:8px 0 22px; }
@@ -110,3 +110,24 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .w{ justify-content:safe center; }
 .maydon{ width:100%; min-height:52px; margin-top:16px; padding:0 14px; border-radius:14px; border:1px solid #3a5a4f; background:#0c1b16; color:var(--tx); font:inherit; user-select:text; -webkit-user-select:text; }
 .oyna .xatom{ min-height:22px; color:#ffb3aa; }
+
+.turlar{ display:grid; grid-template-columns:1fr 1fr; gap:4px; background:#10231d; border-radius:20px; padding:5px; }
+.turlar button{ min-height:58px; border-radius:16px; font:800 21px/1 Unbounded,system-ui,sans-serif; color:var(--mu); }
+.turlar [aria-pressed=true]{ background:#2b473e; color:var(--tx); }
+/* 108 */
+.uyum{ position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); display:flex; gap:16px; align-items:center; --k:74px; }
+.uyum .karta{ width:var(--k); } .uyum .orqa{ display:grid; place-items:center; } .uyum .orqa i{ font-style:normal; font-weight:800; font-size:15px; background:#0c2720; color:#fff; border-radius:10px; padding:2px 9px; }
+.uyum .ustki{ position:relative; } .uyum .yangi{ animation:kel .26s cubic-bezier(.2,.8,.3,1); }
+.uyum .mastb{ position:absolute; right:-15px; top:-15px; width:42px; height:42px; border-radius:50%; background:var(--qog); border:3px solid var(--sariq); display:grid; place-items:center; color:var(--qora); }
+.uyum .mastb.rq{ color:var(--qizil); } .mastb svg{ width:23px; height:23px; fill:currentColor; }
+.uyum .olin{ box-shadow:0 0 0 3px var(--sariq); }
+.voq{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); font-weight:700; font-size:15px; background:#0c2720; border-radius:14px; padding:6px 13px; white-space:nowrap; max-width:94%; overflow:hidden; text-overflow:ellipsis; }
+.stol.y108 .joy[data-j=chap],.stol.y108 .joy[data-j=ong]{ top:52%; } .stol.y108 .joy{ width:78px; }
+.joy.chet{ opacity:.45; }
+.qol.k108{ display:block; max-width:none; } .qol.k108 .qator{ display:flex; justify-content:center; } .qol.k108 .qator+.qator{ margin-top:-34px; }
+.qol.k108 .karta{ width:var(--w); } .qol.k108 .karta+.karta{ margin-left:var(--s); } .qol.k108 .karta.xira{ opacity:1; filter:brightness(.62); }
+.amal .mb{ display:grid; place-items:center; background:var(--qog); color:var(--qora); } .amal .mb.rq{ color:var(--qizil); } .amal .mb svg{ width:27px; height:27px; fill:currentColor; }
+.oyna td.och{ color:var(--sariq); }
+@media (max-height:610px){ .uyum{ --k:58px; } .turlar button{ min-height:48px; } .w>.btn{ margin-top:8px; } .izoh{ margin:6px 0 12px; } }
+.uyum{ top:57%; }
+@media (max-height:700px){ .yelpigich{ height:112px; margin-bottom:12px; } .yelpigich .karta{ width:60px; margin-left:-30px; top:10px; } .izoh{ margin:6px 0 14px; } }

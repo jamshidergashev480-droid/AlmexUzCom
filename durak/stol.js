@@ -1,8 +1,8 @@
 /* Kozyol stoli. Qoidalar oyin.js ichida. Ikki xil o'yin: botlar bilan (shu telefonda) va do'stlar bilan (onl: stolni server boshqaradi, men doim 0-joydaman). */
 (()=>{
 if(!OCHIQ) return;
-const K=Kozyol, $=id=>document.getElementById(id), T=window.Telegram&&window.Telegram.WebApp;
-const MEN=0, SAQ="kozyol:1", BOT=["Sardor","Zafar","Jasur"];
+const K=Kozyol, G=O108, $=id=>document.getElementById(id), T=window.Telegram&&window.Telegram.WebApp;
+const MEN=0, SAQLAR={kozyol:"kozyol:1","108":"108:1"}, BOT=["Sardor","Zafar","Jasur"];
 const NOM={S:"qarg'a",C:"chillik",D:"g'isht",H:"toppon"}, QN={J:"valet",Q:"dama",K:"qirol",A:"tuz"};
 const SHAKL={
   H:"M50 90C22 66 8 50 8 32 8 18 18 9 30 9c9 0 16 5 20 13 4-8 11-13 20-13 12 0 22 9 22 23 0 18-14 34-42 58z",
@@ -13,7 +13,7 @@ const TOJ={K:"M4 44 0 12l14 12L30 2l16 22 14-12-4 32z", Q:"M6 44 2 16l12 12 7-20
 const svg=(d,v="0 0 100 100")=>`<svg viewBox="${v}" aria-hidden="true"><path d="${d}"/></svg>`;
 const ayt=k=>NOM[K.mast(k)]+" "+(QN[K.qiy(k)]||K.qiy(k));
 const el=(t,c,m)=>{ const e=document.createElement(t); if(c) e.className=c; if(m!=null) e.textContent=m; return e; };
-const saqla=()=>{ if(!onl) try{ o?localStorage.setItem(SAQ,JSON.stringify(o)):localStorage.removeItem(SAQ); }catch(e){} };
+const saqla=()=>{ if(!onl) try{ const k=SAQLAR[tur]; o?localStorage.setItem(k,JSON.stringify(o)):localStorage.removeItem(k); }catch(e){} };
 const tit=x=>{ try{ T.HapticFeedback.impactOccurred(x||"light"); }catch(e){} };
 
 function karta(k,teg="div",kz){
@@ -28,6 +28,8 @@ function karta(k,teg="div",kz){
 
 const WS="wss://api.almexuz.com/dasturxon/oyin/ws", BOTIM="PadshaxGame";
 let onl=null, ws=null, ulan=0, yuborildi=false, tanN=2;
+let tur="kozyol";                                   // menyuda tanlangan o'yin
+const b108=()=>!!o&&o.tur==="108";
 let o=null, tan=[], soat=0, kutish=null, molVaqti=false;
 const ism=p=>p===MEN?"Siz":onl?onl.joylar[p].ism:BOT[p-1];
 const JOY={2:["past","tepa"],3:["past","chap","ong"],4:["past","chap","tepa","ong"]};
@@ -37,6 +39,8 @@ const keyin=(ms,f)=>{ clearTimeout(soat); soat=setTimeout(f,ms); };
 
 /* chizish */
 function chiz(yangi=-1){
+  if(b108()) return chiz108();
+  $("stol").classList.remove("y108");
   $("hisob").replaceChildren(...o.jarima.map((x,t)=>{ const d=el("div"); d.append(el("span","",tarafNomi(t))); const b=el("b","",x); b.append(el("small","","/12")); d.append(b); return d; }));
   const kol=$("koloda"); kol.replaceChildren();
   if(o.koloda.length){ kol.append(karta(o.kozirKarta)); if(o.koloda.length>1){ const y=karta(); y.append(el("i","",o.koloda.length)); y.setAttribute("aria-label","kolodada "+o.koloda.length+" ta karta"); kol.append(y); } }
@@ -53,6 +57,8 @@ const menda=()=>!o.tugadi&&o.stol.length<o.n&&o.navbat===MEN&&!molVaqti&&!yubori
 const engK=()=>o.stol[o.eng].k;
 function tartib(a){ return [...a].sort((x,y)=>(K.mast(x)===o.kozir)-(K.mast(y)===o.kozir)||K.MAST.indexOf(K.mast(x))-K.MAST.indexOf(K.mast(y))||K.kuch(x)-K.kuch(y)); }
 function chizQol(){
+  if(b108()) return chizQol108();
+  $("qol").className="qol";
   const navb=menda(), kerak=navb&&o.stol.length?engK().length:0;
   const uradigan=kerak?new Set(K.toplam(o.qollar[MEN],kerak).filter(t=>K.juftla(t,engK(),o.kozir)).flat()):null;
   $("qol").replaceChildren(...tartib(o.qollar[MEN]).map(k=>{
@@ -94,6 +100,7 @@ function xabar(m){ const x=$("xabar"); x.textContent=m; x.classList.add("bor"); 
 let molRad=false;
 function qadam(){
   if(!o||onl) return;
+  if(b108()) return qadam108();
   if(o.tugadi) return keyin(350,natija);
   if(o.stol.length===o.n) return keyin(1150,()=>{
     const m=$("maydon"); m.dataset.g=joy(o.stol[o.eng].p); m.className="ket";
@@ -109,12 +116,95 @@ function qadam(){
 function molYoq(){ molVaqti=false; if(onl){ jonat({t:"mol"}); return chizQol(); } molRad=true; chizQol(); qadam(); }
 function molodka(p){ clearTimeout(soat); tan=[]; K.molodkaYur(o,p); xabar(ism(p)+": Molodka!"); saqla(); chiz(0); qadam(); }
 
+/* ---- 108 ---- */
+const QOIDA108=["36 ta karta, har kimga 4 tadan. Stoldagi karta bilan masti yoki qiymati bir xil karta qo'yiladi.",
+  "Karta yo'q bo'lsa, kolodadan bitta olinadi. U ham tushmasa, navbat o'tadi.",
+  "6: keyingi odam 1 ta oladi va yurmaydi.","7: 2 ta oladi va yurmaydi. O'zida 7 bo'lsa, qaytaradi, keyingisi 4 ta oladi.",
+  "8: ustiga o'zingiz yana bitta qo'yasiz. Yo'q bo'lsa, topilguncha olasiz.","Tuz: keyingi odam o'tkazib yuboriladi.",
+  "Dama: xohlagan kartaning ustiga tushadi, mastni siz tanlaysiz.","Qarg'a qiroli: keyingi odam 5 ta oladi va yurmaydi.",
+  "Kimdir qutulsa, qolganlarga qo'lidagi ochko yoziladi: tuz 11, 10 lik 10, 8, 7, 6 o'z qiymati, qirol 4, dama 3, valet 2, 9 lik 0.",
+  "108 dan oshgan chiqib ketadi. Roppa-rosa 108 bo'lsa, 0 ga tushadi. Oxirida qolgan yutadi."];
+const men108=()=>!o.tugadi&&o.navbat===MEN&&!yuborildi&&!(onl&&onl.avto)&&!o.chetda[MEN];
+const tamom108=()=>G.golib(o)>=0||(!onl&&o.tugadi&&o.chetda[MEN]);
+const YON={past:[0,120],tepa:[0,-120],chap:[-130,0],ong:[130,0]};
+function voqea108(){
+  const v=o.voqea; if(!v) return "";
+  const m=v.p===MEN;
+  return v.t==="oldi"&&v.s?(m?"Siz ":ism(v.p)+" ")+v.s+" ta "+(m?"oldingiz":"oldi"):v.t==="mast"?(m?"Siz":ism(v.p))+": mast "+NOM[v.m]:m?"Siz o'tkazdingiz":ism(v.p)+" o'tkazdi";
+}
+function chiz108(yangi=true){
+  $("stol").classList.add("y108");
+  const d=el("div"); d.append(el("span","","Siz")); const b=el("b","",o.ochko[MEN]); b.append(el("small","","/108")); d.append(b); $("hisob").replaceChildren(d);
+  $("koloda").replaceChildren();
+  $("joylar").replaceChildren(...[...Array(o.n).keys()].slice(1).map(p=>{
+    const e=el("div","joy"+(o.navbat===p&&!o.tugadi?" navbat":"")+(o.chetda[p]?" chet":"")); e.dataset.j=joy(p);
+    const uz=onl&&onl.joylar[p].uzoqda; if(uz) e.classList.add("uzoq");
+    e.append(el("div","rasm",[...ism(p)][0]),el("b","",ism(p)),el("span","",o.chetda[p]?"chiqdi":uz?"uzoqda":o.qollar[p].length+" ta karta"),el("span","","hisob "+o.ochko[p])); return e; }));
+  const u=el("div","uyum"), kol=el("button","karta orqa"), y=men108(), bor=y&&o.qollar[MEN].some(k=>G.mumkin(o,k));
+  kol.type="button"; kol.append(el("i","",o.koloda.length)); kol.setAttribute("aria-label","Kolodadan olish, "+o.koloda.length+" ta"); if(y&&!bor&&!o.oldi) kol.classList.add("olin"); kol.onclick=()=>{ if(men108()&&!o.oldi) yur108({t:"ol"}); };
+  const us=el("div","ustki"), k=karta(G.ust(o)); us.append(k);
+  if(yangi&&o.yurdi){ const [x,z]=YON[joy(o.yurdi.p)]; k.style.setProperty("--x",x+"px"); k.style.setProperty("--y",z+"px"); k.classList.add("yangi"); }
+  if(o.mastT){ const m=el("div","mastb"+("DH".includes(o.mastT)?" rq":"")); m.innerHTML=svg(SHAKL[o.mastT]); m.setAttribute("role","img"); m.setAttribute("aria-label","Mast: "+NOM[o.mastT]); us.append(m); }
+  u.append(kol,us);
+  const v=voqea108(); $("maydon").className=""; $("maydon").replaceChildren(u,...(v?[el("div","voq",v)]:[]));
+  chizQol108();
+}
+function chizQol108(){
+  const y=men108(), q=[...o.qollar[MEN]].sort((a,b)=>G.MAST.indexOf(a[0])-G.MAST.indexOf(b[0])||G.KUCH.indexOf(G.qiy(a))-G.KUCH.indexOf(G.qiy(b)));
+  const Q=$("qol"), keng=Math.min(500,$("oyin").clientWidth-28), qat=q.length>9?2:1, bir=Math.ceil(q.length/qat), w=Math.min(qat>1?66:76,(keng-27)/4);
+  Q.className="qol k108"; Q.style.setProperty("--w",w+"px"); Q.style.setProperty("--s",(bir>1?Math.min(8,(keng-w)/(bir-1)-w):0)+"px");
+  Q.replaceChildren(...Array.from({length:qat},(_,i)=>{ const r=el("div","qator"); r.append(...q.slice(i*bir,(i+1)*bir).map(k=>{
+    const b=karta(k,"button"), t=tan[0]===k, ok=y&&G.mumkin(o,k); b.type="button"; b.setAttribute("aria-pressed",t);
+    if(t) b.classList.add("tan"); else if(y&&!ok) b.classList.add("xira");
+    b.onclick=()=>{ if(!men108()||!G.mumkin(o,k)) return; tit(); if(t&&G.qiy(k)!=="Q") return yur108({t:"qoy",k}); tan=t?[]:[k]; chizQol108(); }; return b; })); return r; }));
+  const a=$("amal"); a.replaceChildren(); let h="";
+  const tg=(m,f,yoq,asos)=>{ const b=el("button","btn"+(asos?" asosiy":""),m); b.disabled=yoq; b.onclick=f; a.append(b); return b; };
+  if(onl&&onl.avto&&!o.tugadi){ h="O'rningizga bot o'ynayapti"; tg("Qaytdim",()=>jonat({t:"bor"}),false,true); }
+  else if(o.chetda[MEN]&&!o.tugadi) h="Siz chiqdingiz, tomosha qilyapsiz";
+  else if(y&&tan.length&&G.qiy(tan[0])==="Q"){
+    h="Qaysi mast bo'lsin?";
+    for(const m of G.MAST){ const b=tg("",()=>yur108({t:"qoy",k:tan[0],m}),false); b.className="btn mb"+("DH".includes(m)?" rq":""); b.innerHTML=svg(SHAKL[m]); b.setAttribute("aria-label",NOM[m]); }
+  }
+  else if(y){
+    const bor=G.bor(o,MEN), qoy=()=>tg("Qo'yish",()=>yur108({t:"qoy",k:tan[0]}),!tan.length,true);
+    if(o.jarim){ h=bor?`7 qo'ying yoki ${o.jarim} ta oling`:`${o.jarim} ta karta olasiz`; tg(o.jarim+" ta olish",()=>yur108({t:"ol"}),false,!bor); if(bor) qoy(); }
+    else if(o.yopish){ h=bor?"8 ni yoping":"8 ni yopish uchun karta oling"; if(!bor) tg("Kolodadan olish",()=>yur108({t:"ol"}),false,true); else qoy(); }
+    else if(o.oldi){ h="Endi qo'ying yoki o'tkazing"; tg("O'tkazish",()=>yur108({t:"otkaz"}),false); qoy(); }
+    else { h=bor?"Sizning navbatingiz":"Tushadigan karta yo'q"; tg("Kolodadan olish",()=>yur108({t:"ol"}),false,!bor); if(bor) qoy(); }
+  }
+  else if(!o.tugadi) h=o.navbat===MEN?"":`${ism(o.navbat)} o'ylayapti`;
+  holat=h; vaqt();
+}
+function yur108(b){
+  if(onl){ if(jonat(b)){ yuborildi=true; tan=[]; tit("medium"); chizQol108(); } return; }
+  try{ G.harakat(o,MEN,b); }catch(e){ return chiz108(false); }
+  tan=[]; tit("medium"); saqla(); chiz108(); qadam108();
+}
+function qadam108(){
+  if(o.tugadi) return keyin(900,natija);
+  if(o.navbat===MEN){ if(o.voqea) tit(); return; }
+  keyin(1300,()=>{ G.botYur(o,o.navbat); saqla(); chiz108(); qadam108(); });
+}
+function natija108(){
+  const N=o.natija, g=G.golib(o), tamom=tamom108(), kim=p=>p===MEN?"Siz":ism(p);
+  const s=g>=0?(g===MEN?"Siz yutdingiz!":ism(g)+" yutdi"):N.tugatgan===MEN?"Siz qutuldingiz!":N.tugatgan<0?"Karta tugadi":ism(N.tugatgan)+" qutuldi";
+  let p=[N.chiqdi.length&&(N.chiqdi.length===1&&N.chiqdi[0]===MEN?"108 dan oshdingiz, o'yindan chiqdingiz.":N.chiqdi.map(kim).join(", ")+" 108 dan oshdi, chiqdi."),N.nol.length&&N.nol.map(kim).join(", ")+": roppa-rosa 108, hisob 0 ga tushdi!",onl&&!tamom&&"Keyingi o'yin o'zi ham boshlanadi."].filter(Boolean).join(" ");
+  const t=el("table"), h=el("tr"); ["","Qo'lida","Hisob"].forEach(x=>h.append(el("th","",x))); t.append(h);
+  [...Array(o.n).keys()].sort((a,b)=>o.chetda[a]-o.chetda[b]||o.ochko[a]-o.ochko[b]).forEach(i=>{ const r=el("tr"), yan=!o.chetda[i]||N.chiqdi.includes(i); r.append(el("td","",kim(i)),el("td",N.q[i]?"j":"",yan?(N.q[i]?"+"+N.q[i]:"0"):""),el("td",i===g?"och":"",o.chetda[i]?o.ochko[i]+", chiqdi":o.ochko[i]+"/108")); t.append(r); });
+  const n=o.n;
+  oyna(el("h2","",s),...(p?[el("p","",p)]:[]),t,
+    onl?onlTugma(g>=0):tamom?tugma("Yangi o'yin",()=>{ yop(); boshla(n); },true):tugma("Keyingi o'yin",()=>{ yop(); G.suz(o); saqla(); chiz108(false); qadam108(); },true),
+    tugma("← Orqaga",()=>{ if(onl) return chiqish(); if(tamom){ o=null; saqla(); } menyu(); }));
+  oynaTur="natija";
+}
+
 /* oynalar */
-let tur="";
-function oyna(...ich){ tur=""; $("oyna").replaceChildren(...ich); $("parda").hidden=false; $("oyna").focus(); }
+let oynaTur="";
+function oyna(...ich){ oynaTur=""; $("oyna").replaceChildren(...ich); $("parda").hidden=false; $("oyna").focus(); }
 const yop=()=>{ $("parda").hidden=true; };
 const tugma=(m,f,asos)=>{ const b=el("button","btn"+(asos?" asosiy":""),m); b.onclick=f; return b; };
 function natija(){
+  if(b108()) return natija108();
   const N=o.natija, koz=K.kozyollar(o), menT=K.taraf(o,MEN);
   let s,p;
   if(koz.length){ const men=koz.includes(menT);
@@ -128,18 +218,18 @@ function natija(){
   oyna(el("h2","",s),el("p","",p),t,
     ...(onl?[onlTugma(koz.length)]:[koz.length?tugma("Yangi o'yin",()=>{ yop(); boshla(n); },true):tugma("Keyingi o'yin",()=>{ yop(); K.suz(o); molRad=false; saqla(); chiz(); qadam(); },true)]),
     tugma("← Orqaga",()=>{ if(onl) return chiqish(); if(koz.length){ o=null; saqla(); } menyu(); }));
-  tur="natija";
+  oynaTur="natija";
 }
 function qoida(){
-  const l=el("ol"); ["36 ta karta, har kimga 4 tadan suziladi. Kolodadan ochilgan kartaning masti kozir bo'ladi.",
+  const l=el("ol"); (tur==="108"?QOIDA108:["36 ta karta, har kimga 4 tadan suziladi. Kolodadan ochilgan kartaning masti kozir bo'ladi.",
     "Kuchi: 6, 7, 8, 9, valet, dama, qirol, 10, tuz. Kozir boshqa hamma mastni uradi.",
     "Bitta yoki bir mastdan bir nechta karta bilan yuriladi.",
     "Keyingi odam hammasini kattasi bilan uradi yoki shuncha kartani yopiq tashlaydi. Oxirgi urgan hammasini oladi.",
     "Olgan odam birinchi suzadi, hamma yana 4 taga to'ldiradi va olgan yuradi.",
     "Molodka: qo'lingizda 4 ta bir xil mast bo'lsa, navbatsiz yurasiz.",
     "Ochko: tuz 11, 10 lik 10, qirol 4, dama 3, valet 2. Jami 120. 60 dan kam yig'gan yutqazadi, 3 kishida esa eng kam yig'gan.",
-    "Yutqazganga 2, 30 dan kam yig'sa 4, umuman ololmasa 6 yoziladi. 12 ga yetgan kozyol bo'ladi."].forEach(x=>l.append(el("li","",x)));
-  oyna(el("h2","","Qoidalar"),l,tugma("← Orqaga",yop,true));
+    "Yutqazganga 2, 30 dan kam yig'sa 4, umuman ololmasa 6 yoziladi. 12 ga yetgan kozyol bo'ladi."]).forEach(x=>l.append(el("li","",x)));
+  oyna(el("h2","",tur==="108"?"108 qoidalari":"Kozyol qoidalari"),l,tugma("← Orqaga",yop,true));
 }
 function onlTugma(koz){
   const b=tugma(onl.tayyor?"Boshqalar kutilyapti…":koz?"Yangi o'yin":"Keyingi o'yin",()=>{ if(jonat({t:"keyingi"})){ b.disabled=true; b.textContent="Boshqalar kutilyapti…"; } },true);
@@ -175,7 +265,7 @@ function keldi(m){
 function ishla(){
   const m=kelganlar.shift(); if(!m){ ishda=false; return; } ishda=true;
   const eski=onl&&onl.kod===m.kod?o:null;
-  if(eski&&m.o&&eski.stol.length===eski.n&&!m.o.stol.length&&kelganlar.length<3){
+  if(eski&&m.o&&eski.stol&&m.o.stol&&eski.stol.length===eski.n&&!m.o.stol.length&&kelganlar.length<3){
     const d=$("maydon"); d.dataset.g=joy(eski.stol[eski.eng].p); d.className="ket";
     return setTimeout(()=>{ korsat(m,null); ishla(); },400);
   }
@@ -183,14 +273,20 @@ function ishla(){
 }
 function korsat(m,eski){
   if(!kerakmi) return;
-  clearTimeout(soat); kodim=m.kod; onl=m; onl.gacha=m.qoldi?Date.now()+m.qoldi:0; yuborildi=false;
+  clearTimeout(soat); kodim=m.kod; onl=m; turTanla(m.tur||"kozyol"); onl.gacha=m.qoldi?Date.now()+m.qoldi:0; yuborildi=false;
   if(!m.o){ o=null; return kutishEkrani(); }
+  if(m.o.tur==="108"){
+    const boshqa=!eski||eski.vn!==m.o.vn; o=m.o; molVaqti=false; if(boshqa||!men108()) tan=[];
+    if($("oyin").hidden) ekran("oyin"); chiz108(!!eski&&boshqa);
+    if(!$("parda").hidden&&oynaTur!=="natija") return;
+    if(o.tugadi) natija(); else yop(); return;
+  }
   const ochilmagan=$("oyin").hidden, yangi=eski&&m.o.stol.length>eski.stol.length?m.o.stol.length-1:-1;
   o=m.o; molVaqti=m.mol===2; tan=menda()?tan.filter(k=>o.qollar[MEN].includes(k)):[];
   if(ochilmagan) ekran("oyin");
   if(yangi===0&&o.stol[0].k.length===4&&eski&&eski.navbat!==o.stol[0].p) xabar(ism(o.stol[0].p)+": Molodka!");
   chiz(yangi);
-  if(!$("parda").hidden&&tur!=="natija") return;   // ochiq turgan savol yopilib ketmasin
+  if(!$("parda").hidden&&oynaTur!=="natija") return;   // ochiq turgan savol yopilib ketmasin
   if(o.tugadi) natija(); else yop();
 }
 // faqat egasiga: bot tokenini serverga qo'yish (server faqat shu botnikini qabul qiladi)
@@ -201,13 +297,13 @@ function tokenOyna(){
   oyna(el("h2","","Botni ulash"),el("p","","BotFather bergan tokenni shu yerga qo'ying. U faqat serveringizda saqlanadi."),i,x,b,tugma("← Orqaga",yop)); i.focus();
 }
 function kutishEkrani(){
-  ekran("kutish"); if(tur==="natija") yop();
+  ekran("kutish"); if(oynaTur==="natija") yop();
   const bosh=onl.joylar.filter(j=>!j).length;
   $("kIzoh").textContent=bosh?`Yana ${bosh} kishi kerak. Bo'sh joylarga bot o'tirsa ham bo'ladi.`:onl.egasi?"Hamma joyida, boshlasangiz bo'ladi.":"Hamma joyida.";
   if(bosh&&!onl.egasi) $("kIzoh").textContent=`Yana ${bosh} kishi kutilyapti.`;
-  $("kSar").textContent=onl.n+" kishilik stol";
+  $("kSar").textContent=(onl.tur==="108"?"108":"Kozyol")+", "+onl.n+" kishi";
   $("kJoy").replaceChildren(...onl.joylar.map((j,i)=>{
-    const e=el(j?"div":"button",j?"":"bosh"), d=el("div"), tr=onl.n===4?(i%2?"raqib":i?"sherigingiz":""):"";
+    const e=el(j?"div":"button",j?"":"bosh"), d=el("div"), tr=onl.n===4&&onl.tur!=="108"?(i%2?"raqib":i?"sherigingiz":""):"";
     d.append(el("b","",i===MEN?"Siz":j?j.ism:"Bo'sh joy"));
     d.append(el("span","",j?(j.uzoqda?"uzoqda":i===MEN?"tayyor":tr||"tayyor"):(tr?tr+" · ":"")+"shu yerga o'tish"));
     e.append(el("div","rasm",j?[...(i===MEN?"Siz":j.ism)][0]:"+"),d); if(!j) e.onclick=()=>{ tit(); jonat({t:"joy",i}); }; return e; }));
@@ -217,7 +313,7 @@ function ayting(m){ oyna(el("h2","",m),tugma("← Orqaga",()=>{ yop(); if(!onl) 
 function onlTugat(){ clearTimeout(soat); onl=null; kodim=""; o=null; tan=[]; kelganlar=[]; molVaqti=yuborildi=false; menyu(); }
 function chiqish(){ jonat({t:"chiq"}); const w=ws; ws=null; kerakmi=false; setTimeout(()=>w&&w.close(),300); $("aloqa").hidden=true; onlTugat(); }
 $("taklif").onclick=()=>{
-  const u=`https://t.me/${BOTIM}?startapp=${onl.kod}`, m="Kozyol o'ynaymizmi? Stolda joy bor, kiring!";
+  const u=`https://t.me/${BOTIM}?startapp=${onl.kod}`, m=(onl.tur==="108"?"108":"Kozyol")+" o'ynaymizmi? Stolda joy bor, kiring!";
   T.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(m));
 };
 $("boshla").onclick=()=>jonat({t:"boshla"});
@@ -225,25 +321,32 @@ $("boshla").onclick=()=>jonat({t:"boshla"});
 function ekran(k){ for(const x of ["menyu","kutish","oyin"]) $(x).hidden=x!==k; }
 function menyu(){
   clearTimeout(soat); yop(); tan=[]; molVaqti=false; ekran("menyu");
-  o=null; try{ const x=JSON.parse(localStorage.getItem(SAQ)||"null"); if(x&&[2,3,4].includes(x.n)&&Array.isArray(x.qollar)) o=x; }catch(e){}
+  o=null; try{ const x=JSON.parse(localStorage.getItem(SAQLAR[tur])||"null"); if(x&&[2,3,4].includes(x.n)&&Array.isArray(x.qollar)) o=x; }catch(e){}
   $("davom").hidden=!o; if(o) $("davom").textContent=`Botlar bilan davom ettirish (${o.n} kishi)`;
 }
 function ochStol(){ ekran("oyin"); chiz(); qadam(); }
-function boshla(n){ onl=null; o=K.yangi(n); molRad=false; tan=[]; saqla(); ochStol(); }
+function boshla(n){ onl=null; o=(tur==="108"?G:K).yangi(n); molRad=false; tan=[]; saqla(); ochStol(); }
 function orqaga(){
   if(!$("parda").hidden&&$("oyin").hidden) return yop();
   if(onl){
     if(!onl.o) return chiqish();
     return oyna(el("h2","","O'yindan chiqasizmi?"),el("p","","O'rningizga bot o'ynaydi. Shu havola bilan qaytib kirsangiz bo'ladi."),tugma("Davom etish",()=>{ yop(); if(o&&o.tugadi) natija(); },true),tugma("Chiqish",chiqish));
   }
-  if(!$("oyin").hidden){ if(o&&o.tugadi&&K.kozyollar(o).length){ o=null; saqla(); } return menyu(); }
+  if(!$("oyin").hidden){ if(o&&o.tugadi&&(b108()?tamom108():K.kozyollar(o).length)){ o=null; saqla(); } return menyu(); }
   if(T&&T.initData) T.close(); else location.href="/";
 }
 document.querySelectorAll("[data-orqaga]").forEach(b=>b.onclick=orqaga);
+function turTanla(t){
+  tur=t; document.querySelectorAll("[data-tur]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tur===t));
+  $("turIzoh").textContent=t==="108"?"Kartadan birinchi qutuling, 108 dan oshgan chiqib ketadi.":"4 tadan suziladi, 12 ga yetgan kozyol bo'ladi."; $("n4").textContent=t==="108"?"har kim o'ziga":"2 ga 2";
+  try{ localStorage.setItem("oyin:tur",t); }catch(e){}
+}
+document.querySelectorAll("[data-tur]").forEach(b=>b.onclick=()=>{ tit(); turTanla(b.dataset.tur); menyu(); });
+let songgi="kozyol"; try{ if(localStorage.getItem("oyin:tur")==="108") songgi="108"; }catch(e){} turTanla(songgi);
 const nechta=n=>{ tanN=n; document.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n)); };
 document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ tit(); nechta(+b.dataset.n); }); nechta(2);
 $("botlar").onclick=()=>{ tit(); boshla(tanN); };
-$("dost").onclick=()=>{ tit(); o=null; const x={t:"och",n:tanN}; if(ws&&ws.readyState===1&&ws.tayyor) jonat(x); else { navbatda=x; aloqa(); ulanish(); } };
+$("dost").onclick=()=>{ tit(); o=null; const x={t:"och",n:tanN,tur}; if(ws&&ws.readyState===1&&ws.tayyor) jonat(x); else { navbatda=x; aloqa(); ulanish(); } };
 $("davom").onclick=ochStol; $("qoidaOch").onclick=qoida; $("tokenOch").onclick=tokenOyna;
 if(T&&T.initData) try{ T.BackButton.show(); T.BackButton.onClick(orqaga); T.setHeaderColor("#0b1512"); T.setBackgroundColor("#0b1512"); }catch(e){}
 $("yelpigich").append(...["SJ","H10","CK","DA"].map((k,i)=>{ const c=karta(k); c.style.transform=`rotate(${(i-1.5)*15}deg)`; return c; }));

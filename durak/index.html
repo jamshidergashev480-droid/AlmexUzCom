@@ -7,7 +7,7 @@
 <title>Padshax Games</title>
 <meta name="theme-color" content="#0b1512">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="stol.css?v=8">
+<link rel="stylesheet" href="stol.css?v=9">
 <script>
 // Telegram ichida hammaga ochiq.
 const TGU=window.Telegram?.WebApp?.initDataUnsafe||{};
@@ -23,12 +23,12 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
   <header><button class="back" data-orqaga>← Orqaga</button></header>
   <main class="w">
     <div class="yelpigich" id="yelpigich" aria-hidden="true"></div>
-    <h1>Kozyol</h1>
-    <p class="izoh">4 tadan suziladi, 12 ga yetgan kozyol bo'ladi.</p>
+    <div class="turlar" role="group" aria-label="O'yin"><button data-tur="kozyol">Kozyol</button><button data-tur="108">108</button></div>
+    <p class="izoh" id="turIzoh"></p>
     <div class="nech" role="group" aria-label="Necha kishi">
       <button data-n="2"><b>2</b> kishi<span>yakkama-yakka</span></button>
       <button data-n="3"><b>3</b> kishi<span>har kim o'ziga</span></button>
-      <button data-n="4"><b>4</b> kishi<span>2 ga 2</span></button>
+      <button data-n="4"><b>4</b> kishi<span id="n4">2 ga 2</span></button>
     </div>
     <button class="btn asosiy" id="dost">Do'stlar bilan</button>
     <button class="btn" id="botlar">Botlar bilan</button>
@@ -74,7 +74,8 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
 <div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
 <script src="/tg.js"></script>
-<script src="oyin.js?v=8"></script>
-<script src="stol.js?v=8"></script>
+<script src="oyin.js?v=9"></script>
+<script src="o108.js?v=9"></script>
+<script src="stol.js?v=9"></script>
 </body>
 </html>
