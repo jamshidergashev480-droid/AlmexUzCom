@@ -108,3 +108,5 @@ h1{ font:800 34px/1.1 Unbounded,system-ui,sans-serif; text-align:center; }
 .oyna ol+.btn{ position:sticky; bottom:-20px; margin-bottom:0; box-shadow:0 0 0 12px #162822; }
 @media (max-width:345px){ .tashlam:has(.karta:nth-child(3)){ --k:36px; } }
 .w{ justify-content:safe center; }
+.maydon{ width:100%; min-height:52px; margin-top:16px; padding:0 14px; border-radius:14px; border:1px solid #3a5a4f; background:#0c1b16; color:var(--tx); font:inherit; user-select:text; -webkit-user-select:text; }
+.oyna .xatom{ min-height:22px; color:#ffb3aa; }

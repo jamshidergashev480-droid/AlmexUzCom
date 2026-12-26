@@ -161,8 +161,12 @@ function uzil(){ kerakmi=false; navbatda=null; const w=ws; ws=null; if(w) w.clos
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&kerakmi&&!ws){ ulan=0; ulanish(); } });
 let kelganlar=[], ishda=false;
 function keldi(m){
-  if(m.t==="salom"){ ws.tayyor=true; ulan=0; $("aloqa").hidden=true; if(navbatda){ const x=navbatda; navbatda=null; jonat(x); } return; }
+  if(m.t==="salom"){ $("tokenOch").hidden=m.bot!==false; ws.tayyor=true; ulan=0; $("aloqa").hidden=true; if(navbatda){ const x=navbatda; navbatda=null; jonat(x); } return; }
   if(m.t==="stol"){ kelganlar.push(m); if(!ishda) ishla(); return; }
+  if(m.t==="token"){
+    if(m.ok){ $("tokenOch").hidden=true; return ayting(m.m); }
+    if($("tXato")){ $("tXato").textContent=m.m; $("tYubor").disabled=false; } return;
+  }
   if(m.t==="xato") return ayting(m.m);
   if(m.t==="chiqdi") return;
   if(m.t==="tugadi"||m.t==="yopiq"||m.t==="boshqa"){ uzil(); onlTugat(); ayting(m.t==="boshqa"?"O'yin boshqa telefonda ochildi":m.m); }
@@ -188,6 +192,13 @@ function korsat(m,eski){
   chiz(yangi);
   if(!$("parda").hidden&&tur!=="natija") return;   // ochiq turgan savol yopilib ketmasin
   if(o.tugadi) natija(); else yop();
+}
+// faqat egasiga: bot tokenini serverga qo'yish (server faqat shu botnikini qabul qiladi)
+function tokenOyna(){
+  const i=el("input","maydon"); i.type="password"; i.autocomplete="off"; i.placeholder="Token"; i.setAttribute("aria-label","Bot tokeni");
+  const x=el("p","xatom"); x.id="tXato"; x.setAttribute("role","status");
+  const b=tugma("Ulash",()=>{ if(!i.value.trim()) return i.focus(); x.textContent="Tekshirilyapti…"; b.disabled=true; if(!jonat({t:"token",token:i.value.trim()})){ x.textContent="Serverga ulanmagan, birozdan keyin urinib ko'ring"; b.disabled=false; } },true); b.id="tYubor";
+  oyna(el("h2","","Botni ulash"),el("p","","BotFather bergan tokenni shu yerga qo'ying. U faqat serveringizda saqlanadi."),i,x,b,tugma("← Orqaga",yop)); i.focus();
 }
 function kutishEkrani(){
   ekran("kutish"); if(tur==="natija") yop();
@@ -234,7 +245,7 @@ const nechta=n=>{ tanN=n; document.querySelectorAll("[data-n]").forEach(b=>b.set
 document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ tit(); nechta(+b.dataset.n); }); nechta(2);
 $("botlar").onclick=()=>{ tit(); boshla(tanN); };
 $("dost").onclick=()=>{ tit(); o=null; const x={t:"och",n:tanN}; if(ws&&ws.readyState===1&&ws.tayyor) jonat(x); else { navbatda=x; aloqa(); ulanish(); } };
-$("davom").onclick=ochStol; $("qoidaOch").onclick=qoida;
+$("davom").onclick=ochStol; $("qoidaOch").onclick=qoida; $("tokenOch").onclick=tokenOyna;
 if(T&&T.initData) try{ T.BackButton.show(); T.BackButton.onClick(orqaga); T.setHeaderColor("#0b1512"); T.setBackgroundColor("#0b1512"); }catch(e){}
 $("yelpigich").append(...["SJ","H10","CK","DA"].map((k,i)=>{ const c=karta(k); c.style.transform=`rotate(${(i-1.5)*15}deg)`; return c; }));
 if(MENEGA) menyu(); else ekran("");
