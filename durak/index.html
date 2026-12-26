@@ -7,7 +7,7 @@
 <title>Padshax Games</title>
 <meta name="theme-color" content="#0b1512">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="stol.css?v=9">
+<link rel="stylesheet" href="stol.css?v=10">
 <script>
 // Telegram ichida hammaga ochiq.
 const TGU=window.Telegram?.WebApp?.initDataUnsafe||{};
@@ -35,7 +35,8 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
     <button class="btn" id="davom" hidden>Davom ettirish</button>
     <div class="past">
       <button class="yengil" id="qoidaOch">Qoidalar</button>
-      <a class="yengil" href="ovoz.html">Ovoz sinovi</a>
+      <button class="yengil" id="reyting">Reyting</button>
+      <button class="yengil" data-soz>Sozlamalar</button>
       <button class="yengil" id="tokenOch" hidden>Botni ulash</button>
     </div>
   </main>
@@ -47,6 +48,7 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
     <h1 id="kSar">Stol</h1>
     <p class="izoh" id="kIzoh"></p>
     <div id="kJoy" class="kjoy"></div>
+    <div id="kQator"></div>
     <button class="btn asosiy" id="taklif">Do'stni chaqirish</button>
     <button class="btn" id="boshla">Boshlash</button>
   </main>
@@ -61,21 +63,27 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
     <div id="koloda" class="koloda"></div>
     <div id="joylar"></div>
     <div id="maydon"></div>
-    <div id="xabar" class="xabar" role="status"></div>
+    <button class="dum gear" data-soz aria-label="Sozlamalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   </div>
   <div class="qolqism">
+    <div class="yol"><i id="chiziq"></i></div>
     <div id="holat" class="holat" aria-live="polite"></div>
     <div id="qol" class="qol"></div>
     <div id="amal" class="amal"></div>
   </div>
 </div>
 
+<div id="fx" class="fx" aria-hidden="true"></div>
+<div id="fx2" class="fx" aria-hidden="true"></div>
+<div id="xabar" class="xabar" role="status"></div>
 <div id="aloqa" class="aloqa" role="status" hidden>Serverga ulanyapti</div>
 <div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
 <script src="/tg.js"></script>
-<script src="oyin.js?v=9"></script>
-<script src="o108.js?v=9"></script>
-<script src="stol.js?v=9"></script>
+<script src="oyin.js?v=10"></script>
+<script src="o108.js?v=10"></script>
+<script src="tovush.js?v=10"></script>
+<script src="davra.js?v=10"></script>
+<script src="stol.js?v=10"></script>
 </body>
 </html>
