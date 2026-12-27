@@ -2,24 +2,18 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel — Almex</title>
-<meta name="theme-color" content="#ebe6db">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1f2f8f">
 <style>
+  @font-face{ font-family:Unbounded; src:url(/dasturxon/font/unbounded-latin.woff2) format("woff2"); font-weight:200 900; font-display:swap; }
   :root{
-    --paper:#ebe6db; --paper-2:#e2dccf; --ink:#15130f; --muted:#6b655a;
-    --line:rgba(21,19,15,.16); --red:#8c2a1e; --gold:#9a7b2f; --ok:#2f6b3a;
-    --serif:'Instrument Serif','Times New Roman',serif;
-    --sans:'Hanken Grotesk',system-ui,sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --paper:#100f0d; --paper-2:#171512; --ink:#ece6d9; --muted:#9a9384; --line:rgba(236,230,217,.16); --red:#d0553f; --gold:#c9a24b; --ok:#6fbf7e; }
+    --paper:#0b1346; --paper-2:#1c286f; --ink:#f5f8ff; --muted:#b3c0ee;
+    --line:rgba(170,188,255,.2); --red:#ff4a6e; --gold:#ffc14d; --ok:#5fdc9b;
+    --serif:Unbounded,system-ui,sans-serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:var(--sans);
+    color-scheme:dark;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   body{ background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh; }
@@ -98,6 +92,33 @@
   .msg .btn{ display:inline-block; margin-top:24px; }
   .hidden{ display:none !important; }
   footer{ border-top:1px solid var(--line); padding:26px 0 34px; margin-top:0; }
+
+  /* Almex saytining umumiy ko'rinishi */
+  html{ background:var(--paper); -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+  body{ background:linear-gradient(180deg,#24349c 0,#141f69 300px,var(--paper) 640px) no-repeat var(--paper); min-height:100dvh; }
+  header,footer{ border:0; }
+  .wrap{ padding-left:max(18px,env(safe-area-inset-left)); padding-right:max(18px,env(safe-area-inset-right)); }
+  .mono{ font-size:14px; letter-spacing:0; text-transform:none; }
+  .logo{ font-weight:700; font-size:17px; }
+  .intro h1,.msg h1{ font-weight:700; font-size:clamp(27px,5vw,46px); line-height:1.14; letter-spacing:-.02em; text-wrap:balance; }
+  .count output{ font-weight:700; font-size:clamp(54px,9vw,88px); color:var(--gold); }
+  .legend b{ font-weight:650; font-size:28px; }
+  .group h3{ font:650 16px/1.3 var(--serif); letter-spacing:-.01em; text-transform:none; border-color:var(--line); }
+  .group h3::before{ border-radius:3px; }
+  .pill{ font-size:12px; letter-spacing:0; text-transform:none; } .pill:empty{ display:none; }
+  .tabs button,.btn{ min-height:46px; border-color:transparent; background:rgba(146,168,255,.15); }
+  .tabs button[aria-selected="true"]{ background:#fff; color:#141f69; }
+  .step button{ width:44px; height:44px; border-color:transparent; background:rgba(146,168,255,.15); }
+  .step output{ font-size:16px; font-variant-numeric:tabular-nums; }
+  input[type=range]{ height:44px; }
+  input[type=range]::-webkit-slider-runnable-track{ height:6px; border-radius:3px; background:#92a8ff40; }
+  input[type=range]::-moz-range-track{ height:6px; border-radius:3px; background:#92a8ff40; }
+  input[type=range]::-webkit-slider-thumb{ width:28px; height:28px; border:0; background:var(--gold); box-shadow:0 3px 10px #050a2a99; }
+  input[type=range]::-moz-range-thumb{ width:28px; height:28px; border:0; background:var(--gold); box-shadow:0 3px 10px #050a2a99; }
+  .bar .t{ background:#6aa6ff; }
+  .btn.fill{ background:linear-gradient(180deg,#ffd27a,#ffb52e); color:#3a2100; font-weight:700; }
+  .btn.fill:hover:not(:disabled){ background:#ffc14d; color:#3a2100; }
+  .dock{ background:#101a5cf5; border:0; } .dock .in{ padding:14px 0 calc(14px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
@@ -243,7 +264,7 @@
     ["teamgame","Jamoa o'yini","almex"],
     ["parateam","Para jamoa","almex"]
   ];
-  var TEAMS = [["m","Mafiya","var(--red)"],["t","Tinch tomon","var(--ink)"],["n","Neytral","var(--gold)"]];
+  var TEAMS = [["m","Mafiya","var(--red)"],["t","Tinch tomon","#6aa6ff"],["n","Neytral","var(--gold)"]];
   var MIN1 = {sherif:1, don:1};
   /* Baku/turnirda ba'zi rollar boshqacha nom bilan chiqadi */
   var BAKU_NAME = {heir:"Bo'ri", yollanma_qotil:"Ubiysa"};

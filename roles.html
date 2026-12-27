@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rollar — Almex</title>
 <meta name="description" content="Almex mafia o'yinidagi barcha 41 rol: tinch aholi, mafiya va yakka o'yinchilar. Har biri sodda tushuntirilgan.">
-<meta name="theme-color" content="#060b18">
+<meta name="theme-color" content="#1f2f8f">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://almexuz.com/roles.html">
 <meta property="og:title" content="Rollar — Almex">
@@ -108,7 +108,39 @@
   .rl .n{ margin-left:auto; flex:none; font-weight:900; font-size:18px; color:var(--tx); padding-left:8px; }
   .note{ color:var(--mu); font-size:14px; margin-top:14px; }
 </style>
-<link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="winter.css?v=2">
+<style>
+  /* rollar: tanlagichlar va kartalar */
+  .pg{ padding-top:44px; padding-bottom:calc(40px + var(--yb)); }
+  .gate{ padding-top:44px; padding-bottom:calc(40px + var(--yb)); }
+  .gate h1,.pg h1{ font-size:clamp(26px,7vw,36px) !important; }
+  .terms li{ color:var(--tx); padding:14px 16px 14px 44px; } .terms li::before{ top:13px; }
+  .ok{ padding:16px; } .ok input{ width:24px; height:24px; accent-color:var(--gold); margin:0; }
+  .vt{ display:flex; gap:4px; padding:4px; border-radius:99px; background:#0a113f80; margin:18px 0 10px; }
+  .vt button{ flex:1; min-height:44px; padding:0 4px; border:0; border-radius:99px; background:none; color:var(--mu); font-size:14px; font-weight:650; white-space:nowrap; }
+  .vt button[aria-pressed=true]{ background:#fff; color:#141f69; }
+  .tabs,.nums{ position:sticky; top:68px; z-index:4; display:flex; gap:2px; padding:4px; margin:0 0 14px; border-radius:99px; background:#101a5cf2; box-shadow:0 8px 22px -12px #050a2a; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar,.nums::-webkit-scrollbar{ display:none; }
+  .tabs button,.nums button{ min-height:40px; border:0; border-radius:99px; background:none; color:var(--mu); font-weight:650; font-size:14px; }
+  .tabs button{ flex:1 0 auto; padding:0 10px; }
+  .nums button{ min-width:44px; }
+  .tabs button[aria-pressed=true],.nums button[aria-pressed=true]{ background:#ffc14d2e; color:var(--gold); }
+  .rl{ gap:10px; }
+  .rl li{ align-items:flex-start; gap:14px; padding:14px; border:0; border-radius:20px; background:var(--shisha); }
+  .rl .e{ width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:26px; line-height:1; background:#ffffff14; background:color-mix(in srgb,var(--c) 26%,transparent); }
+  .rl b{ font-size:16.5px; font-weight:700; margin:1px 0 2px; }
+  .rl li div span{ font-size:15px; line-height:1.45; }
+  .rl .n{ align-self:center; font:650 17px var(--sar); }
+  .c-t{ --c:#6aa6ff; } .c-m{ --c:#ff4a6b; } .c-n{ --c:#b98cff; }
+  @media (max-width:350px){ .vt button{ font-size:12.5px; } .tabs button{ font-size:13px; padding:0 7px; } }
+  @media (min-width:760px){
+    .rl{ grid-template-columns:1fr 1fr; } .tabs{ width:max-content; } .vt{ max-width:560px; }
+    .tabs button{ padding:0 18px; }
+    #content>.btn.red{ width:auto !important; min-width:320px; }
+    .gate{ max-width:680px !important; }
+  }
+  @media (min-width:1200px){ body main>.w.pg, body:has(#content:not([hidden])) header .w{ max-width:1160px; } .rl{ grid-template-columns:1fr 1fr 1fr; } }
+</style>
 </head>
 <body>
 
@@ -233,8 +265,8 @@
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-<script src="tg.js" defer></script>
-<script src="winter.js" defer></script>
+<script src="tg.js?v=2" defer></script>
+<script src="winter.js?v=2" defer></script>
 <script>
 // reklama: hammaga ko'rinadi
 document.addEventListener("DOMContentLoaded", function(){

@@ -5,9 +5,9 @@
   var d=document.documentElement;
   var s=document.createElement("style");
   s.textContent=":root{--tg-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}"+
-    "header{padding-top:var(--tg-top)}.tabs,.nums{top:calc(56px + var(--tg-top))!important}html,body{overscroll-behavior-y:none}";
+    "header{padding-top:var(--tg-top)}.tabs,.nums{top:calc(68px + var(--tg-top))!important}html,body{overscroll-behavior-y:none}";
   document.head.appendChild(s);
-  try{ t.ready(); t.expand(); }catch(e){}
+  try{ t.ready(); t.expand(); t.setHeaderColor("#1f2f8f"); t.setBackgroundColor("#0b1346"); }catch(e){}
   try{ if(t.isVersionAtLeast("7.7")) t.disableVerticalSwipes(); }catch(e){}
   // to'liq ekranda Telegram o'lcham bermasa, joyni o'zimiz qoldiramiz
   function tekshir(){

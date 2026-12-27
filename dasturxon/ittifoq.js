@@ -206,7 +206,7 @@ function doska(onPick) {
     if (!TINCH) for (const e of [n.sh, n.s]) { e.style.strokeDasharray = 1; e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 600 + 80 * i, easing: "ease-out", fill: "backwards" }) }
   });
   const pin = (g, x, y, col) => { mk("circle", { cx: x, cy: y, r: 3.6, fill: INK, stroke: col, "stroke-width": 1.2 }, g); mk("circle", { cx: x, cy: y, r: 1.3, fill: col }, g) };
-  const chip = (g, n, cx, cy) => { mk("rect", { x: cx, y: cy, width: 21, height: 14, rx: 7, fill: INK, "fill-opacity": 0.8, stroke: n.accent, "stroke-opacity": 0.55 }, g);
+  const chip = (g, n, cx, cy) => { mk("rect", { x: cx, y: cy, width: 21, height: 14, rx: 7, fill: INK, "fill-opacity": 0.95, stroke: n.accent, "stroke-opacity": 0.7 }, g);
     const tn = mk("text", { x: cx + 10.5, y: cy + 10, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: n.accent, "font-family": SANS }, g); tn.textContent = "#" + n.tart };
 
   nodes.forEach((n, idx) => {
@@ -228,7 +228,7 @@ function doska(onPick) {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 13, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.5, "stroke-width": 1.2 }, g); n.sk = n.accent; n.sw = 1.2; n.paper.setAttribute("stroke-opacity", 0.5);
       const tt = mk("text", { x: n.x, y: y + 27, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: n.accent, "font-family": SANS, "letter-spacing": 1.4 }, g); tt.textContent = n.n;
       const st = mk("text", { x: n.x, y: y + 45, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); st.textContent = n.id === "zpadshax" ? T("Family zonasi") : T("Turnir zonasi");
-      if (n.tart) chip(g, n, x + n.w - 25, y + 5);
+      if (n.tart) chip(g, n, x + n.w - 28, y - 7);
     } else {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 15, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.55, "stroke-width": 1.4 }, g); n.sk = n.accent; n.sw = 1.4;
       const ls = 74, lx = n.x - ls / 2, ly = y + 12;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Almex — Telegramdagi mafia</title>
 <meta name="description" content="Almex — Telegramdagi mafia o'yini. Guruhingizda 4–40 kishi bilan o'ynang: 41 ta rol, turnirlar va PRO.">
-<meta name="theme-color" content="#060b18">
+<meta name="theme-color" content="#1f2f8f">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://almexuz.com/">
 <meta property="og:title" content="Almex — Telegramdagi mafia">
@@ -81,102 +81,109 @@
   footer{ border-top:1px solid var(--line); padding:20px 0 34px; color:var(--mu); font-size:14px; text-align:center; }
   footer a{ margin:0 8px; text-decoration:underline; text-underline-offset:3px; }
   @media (min-width:640px){ .stats{ grid-template-columns:repeat(4,1fr); } .btns{ grid-template-columns:1fr 1fr; } .teams{ grid-template-columns:repeat(3,1fr); } .cmds{ grid-template-columns:repeat(4,1fr); } .hero{ padding:72px 0 48px; } }
+</style>
+<link rel="stylesheet" href="winter.css?v=2">
+<style>
   /* ---------- bosh ekran (body.uy): bitta ekranli, ilova uslubida. Bo'limlarga tegmaydi ---------- */
-  @font-face{ font-family:Lora; src:url(dasturxon/font/lora.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
-  body.uy{ --ink:#090c18; --oltin:#f4c46a; --xira:#a3adc8; background:var(--ink); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+  body.uy{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
   body.uy .garland{ display:none; }
-  body.uy #snow{ opacity:.35; }
-  body.uy header{ background:var(--ink); border:0; box-shadow:none; }
-  body.uy header .w{ height:54px; padding:0 16px; }
-  body.uy .logo{ letter-spacing:.32em; font-size:15px; }
-  body.uy .logo i, body.uy .logo::after{ display:none; content:none; }
+  body.uy header{ background:none; position:static; }
+  body.uy header .w{ height:56px; padding:0 16px; }
   body.uy header nav>a:first-child{ display:none; }
-  body.uy header .btn.red{ min-height:36px; box-shadow:0 6px 20px #ff3b4a55; }
   body.uy main{ flex:1; display:flex; flex-direction:column; }
-  body.uy main>.w{ width:100%; max-width:560px; flex:1; display:flex; flex-direction:column; padding:0 12px; }
-  body.uy #bosh{ flex:1; display:flex; flex-direction:column; gap:10px; }
+  body.uy main>.w{ width:100%; max-width:600px; flex:1; display:flex; flex-direction:column; padding:0 12px; }
+  body.uy #bosh{ flex:1; display:flex; flex-direction:column; gap:12px; }
   #bosh[hidden]{ display:none !important; }
 
-  .dx{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; justify-content:flex-end; min-height:250px; border-radius:26px; overflow:hidden; isolation:isolate; box-shadow:0 24px 60px -28px #f4c46a66; }
-  .dx::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#090c1800 42%,#090c1899 61%,#090c18e6 73%,#090c18 79.5%); }
-  .dx::before{ content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px #f4c46a55; }
+  .dx{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; justify-content:flex-end; min-height:260px; border-radius:28px; overflow:hidden; isolation:isolate; background:#0f1957; }
+  .dx::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#0f195700 38%,#0f195799 57%,#0f1957e6 69%,#0f1957 79.5%); }
   .dx img{ position:absolute; left:0; top:0; z-index:-2; width:100%; height:80%; object-fit:cover; object-position:50% 40%; }
-  .dx .hero{ padding:0 16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px; }
-  .dx .ny{ position:absolute; top:10px; left:50%; translate:-50% 0; margin:0; padding:4px 12px; font-size:12px; font-weight:500; color:#fff; background:#090c1899; border:1px solid #ffffff26; box-shadow:none; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-  .dx h2{ margin:0; font:700 clamp(27px,8vw,36px)/1.1 Lora,Georgia,serif; text-wrap:balance; letter-spacing:-.01em; color:#fff; text-shadow:0 4px 24px #000a; }
-  .dx h2::after{ content:none; }
-  .dx p{ margin:0; font-size:14px; color:#dfe4f3; }
-  .cta{ display:flex; align-items:center; justify-content:center; align-self:stretch; min-height:50px; margin-top:4px; border-radius:16px; font-weight:800; font-size:16px; color:#2a1c02; background:linear-gradient(180deg,#ffe1a0,#f0b54c); box-shadow:0 10px 30px -8px #f4c46aaa, inset 0 1px 0 #fff9; }
-  .cta:active{ box-shadow:inset 0 0 0 99px #0000001a; }
+  .dx .hero{ padding:0 16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .dx .ny{ position:absolute; top:12px; left:50%; translate:-50% 0; margin:0; font-size:12.5px; }
+  .dx h2{ margin:0; font:700 clamp(23px,6.6vw,34px)/1.16 var(--sar); text-shadow:0 2px 18px #0f1957; }
+  .dx p{ margin:0; font-size:15px; color:#e6ecff; }
+  .cta{ display:flex; align-items:center; justify-content:center; align-self:stretch; min-height:54px; margin-top:4px; border-radius:18px; font-weight:700; font-size:16px; color:#3a2100; background:linear-gradient(180deg,#ffd27a,#ffb52e); box-shadow:0 10px 28px -12px #ffb52e; }
+  .cta:active{ filter:brightness(.93); }
   .cta::after{ content:""; position:absolute; inset:0; z-index:1; }
   .dxstat a{ position:relative; z-index:2; }
   .dxstat{ align-self:stretch; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
   .dxstat[hidden]{ display:none; }
-  .dxstat a{ display:flex; justify-content:center; align-items:baseline; gap:5px; min-height:24px; }
-  .dxstat a+a{ border-left:1px solid #ffffff22; }
-  .dxstat b{ font-size:15px; color:var(--oltin,#f4c46a); font-variant-numeric:tabular-nums; }
-  .dxstat span{ font-size:12px; color:#a3adc8; }
+  .dxstat a{ display:flex; justify-content:center; align-items:center; gap:5px; min-height:40px; margin-bottom:-8px; }
+  .dxstat b{ font-size:15px; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .dxstat span{ font-size:13px; color:var(--mu); }
 
-  .mafia{ text-align:center; display:flex; flex-direction:column; gap:8px; }
-  body.uy h1{ font:700 19px/1.2 Lora,Georgia,serif; letter-spacing:0; text-shadow:none; }
+  .mafia{ text-align:center; display:flex; flex-direction:column; gap:10px; }
+  body.uy h1{ font-size:17px; line-height:1.3; }
   body.uy .lead, body.uy .fakt{ display:none; }
-  body.uy .botstats{ margin:0; gap:8px; text-align:left; }
-  body.uy .bs{ position:relative; padding:9px 12px; line-height:1.3; border-radius:18px; border:1px solid #ffffff17; background:#121830; box-shadow:none; }
-  body.uy .bs.qizil{ background:radial-gradient(120% 130% at 0 0,#e5394a45,#121830 62%); border-color:#e5394a4d; }
-  body.uy .bs.oltin{ background:radial-gradient(120% 130% at 0 0,#f4c46a33,#121830 62%); border-color:#f4c46a40; }
-  body.uy .bs::after{ content:""; position:absolute; right:12px; top:14px; width:7px; height:7px; border:solid #ffffff77; border-width:2px 2px 0 0; rotate:45deg; }
-  body.uy .bs em{ font-size:12.5px; color:#c9d1e8; font-weight:600; }
-  body.uy .bs b{ font-size:22px; font-variant-numeric:tabular-nums; }
-  body.uy .bs span, body.uy .bs i{ font-size:10.5px; margin:0; color:var(--xira); }
+  body.uy .botstats{ margin:0; gap:10px; text-align:left; }
+  .bs{ position:relative; padding:12px 14px; line-height:1.3; border-radius:22px; border:0; }
+  .bs.qizil{ background:radial-gradient(120% 130% at 0 0,#f0385f80,transparent 65%),var(--shisha); }
+  .bs.oltin{ background:radial-gradient(120% 130% at 0 0,#ffc14d5c,transparent 65%),var(--shisha); }
+  .bs::after{ content:""; position:absolute; right:14px; top:18px; width:7px; height:7px; border:solid #ffffff99; border-width:2px 2px 0 0; rotate:45deg; }
+  .bs em{ font-size:13.5px; color:var(--tx); font-weight:600; }
+  .bs b{ font:650 20px/1.35 var(--sar); font-variant-numeric:tabular-nums; }
+  .bs span, .bs i{ font-size:11.5px; margin:0; color:#d3dbf8; }
 
-  .panel{ display:grid; grid-template-columns:repeat(6,1fr); padding:6px 2px; border-radius:20px; background:#121830; box-shadow:inset 0 0 0 1px #ffffff14; }
-  .panel a{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 0; border-radius:12px; font-size:10.5px; font-weight:600; color:#c9d1e8; }
-  .panel svg{ width:22px; height:22px; fill:none; stroke:#f4c46a; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .panel a:hover{ background:#ffffff10; }
-  body.uy a:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+  .panel{ display:grid; grid-template-columns:repeat(6,1fr); padding:6px 4px; border-radius:22px; background:var(--shisha); }
+  .panel a{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:52px; border-radius:16px; font-size:11.5px; font-weight:600; letter-spacing:-.01em; color:var(--tx); }
+  .panel svg{ width:23px; height:23px; fill:none; stroke:var(--gold); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 
-  body.uy footer{ flex:none; margin:0; padding:7px 0 calc(7px + env(safe-area-inset-bottom)); border:0; font-size:11px; opacity:.75; }
-  body.uy footer br, body.uy footer::before{ display:none; }
-  body.uy footer a{ margin:0 4px; }
+  body.uy footer{ flex:none; margin:0; padding:0 0 var(--yb); font-size:12px; color:var(--mu); }
+  body.uy footer::before, body.uy footer br{ display:none; }
+  body.uy footer a{ min-height:38px; padding:0 4px; color:var(--mu); text-decoration:underline; }
   body.uy footer a[href$="Bot"]{ display:none; }
 
+  @media (max-width:350px){ .panel a{ font-size:10.5px; } .bs b{ font-size:18px; } .dxstat span{ font-size:12px; } }
   /* past ekran (iPhone SE kabi) */
-  @media (max-height:640px) and (max-width:899px){
-    body.uy header .w{ height:46px; }
-    body.uy #bosh{ gap:7px; }
+  @media (max-height:640px) and (max-width:639px){
+    body.uy header .w{ height:48px; }
+    body.uy #bosh{ gap:8px; }
     .dx{ min-height:210px; }
-    .dx p, body.uy h1, body.uy .bs i{ display:none; }
-    .dx .hero{ gap:5px; padding-bottom:10px; }
-    .cta{ min-height:44px; margin-top:0; }
+    .dx p, body.uy h1, .bs i{ display:none !important; }
+    .dx .hero{ gap:6px; padding-bottom:10px; }
+    .cta{ min-height:46px; margin-top:0; }
+    .bs{ padding:9px 12px; } .bs::after{ top:15px; }
+    body.uy footer{ display:none; }
+    body.uy main{ padding-bottom:calc(10px + var(--yb)); }
   }
-  /* kompyuter va planshet (yotiq): chapda dasturxon, o'ngda mafia */
-  @media (min-width:900px){
+  /* kompyuter, yotiq planshet va yotiq telefon: chapda dasturxon, o'ngda mafia */
+  @media (min-width:900px), (min-width:640px) and (max-height:540px){
     body.uy header .w, body.uy main>.w{ max-width:1160px; padding:0 24px; }
-    body.uy header .w{ height:68px; }
-    body.uy header nav>a:first-child{ display:inline; }
+    body.uy header nav>a:first-child{ display:inline-flex; }
     body.uy main>.w{ justify-content:center; }
-    body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:1fr auto; column-gap:40px; row-gap:18px; height:min(660px, calc(100dvh - 118px)); min-height:480px; }
+    body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:1fr auto; column-gap:40px; row-gap:20px; height:min(660px, calc(100dvh - var(--tg-top,0px) - 126px)); min-height:480px; }
     .dx{ grid-column:1; grid-row:1 / 3; min-height:0; }
-    .dx .hero{ padding:0 32px 26px; gap:10px; }
-    .dx h2{ font-size:clamp(34px,5.6vh,50px); }
-    .dx p{ font-size:16px; }
+    .dx .hero{ padding:0 32px 26px; gap:12px; }
+    .dx h2{ font-size:clamp(28px,4.6vh,42px); }
     .cta{ align-self:center; width:min(100%,340px); }
-    .dxstat{ align-self:center; width:min(100%,380px); }
-    .mafia{ grid-column:2; grid-row:1; justify-content:center; text-align:left; gap:16px; }
-    body.uy h1{ font-size:clamp(34px,6vh,54px); line-height:1.08; }
-    body.uy .lead{ display:block; margin:0; font-size:16px; color:var(--xira); max-width:44ch; }
-    body.uy .bs{ padding:16px 18px; }
-    body.uy .bs em{ font-size:14px; }
-    body.uy .bs b{ font-size:30px; }
-    body.uy .bs span, body.uy .bs i{ font-size:12px; }
-    body.uy .fakt{ display:flex; gap:28px; color:var(--xira); font-size:14px; }
-    body.uy .fakt b{ font:700 22px Lora,Georgia,serif; color:#f4c46a; margin-right:4px; }
-    .panel{ grid-column:2; grid-row:2; padding:10px 6px; }
-    .panel a{ font-size:12.5px; gap:6px; padding:8px 0; }
+    .dxstat{ align-self:center; width:min(100%,400px); }
+    .mafia{ grid-column:2; grid-row:1; justify-content:center; text-align:left; gap:20px; }
+    body.uy h1{ font-size:clamp(30px,5.4vh,48px); line-height:1.12; }
+    body.uy .lead{ display:block; margin:0; font-size:17px; color:var(--mu); max-width:44ch; }
+    .bs{ padding:18px 20px; }
+    .bs::after{ top:24px; right:20px; }
+    .bs em{ font-size:15px; }
+    .bs b{ font-size:27px; }
+    .bs span, .bs i{ font-size:13px; }
+    body.uy .fakt{ display:flex; gap:28px; color:var(--mu); font-size:15px; }
+    body.uy .fakt b{ font:650 20px var(--sar); color:var(--gold); margin-right:6px; }
+    .panel{ grid-column:2; grid-row:2; padding:10px 8px; }
+    .panel a{ font-size:13px; gap:7px; min-height:72px; }
     .panel svg{ width:26px; height:26px; }
   }
+  /* yotiq telefon */
+  @media (min-width:640px) and (max-height:540px){
+    body.uy header .w{ height:48px; }
+    body.uy #bosh{ height:auto; min-height:max(262px, calc(100dvh - var(--tg-top,0px) - 48px - 14px - var(--yb))); column-gap:16px; row-gap:10px; }
+    body.uy header .w, body.uy main>.w{ padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); }
+    .dx .hero{ padding:0 14px 12px; gap:6px; }
+    .dx h2{ font-size:21px; } .dx p, body.uy .lead, body.uy .fakt, body.uy footer{ display:none !important; }
+    .cta{ min-height:46px; }
+    .mafia{ gap:10px; } body.uy h1{ font-size:19px; }
+    .bs{ padding:12px 14px; } .bs::after{ top:18px; right:14px; } .bs b{ font-size:20px; } .bs span, .bs i{ font-size:12px; }
+    .panel{ padding:6px 4px; } .panel a{ min-height:54px; font-size:11.5px; gap:4px; } .panel svg{ width:23px; height:23px; }
+  }
 </style>
-<link rel="stylesheet" href="winter.css">
 </head>
 <body>
 
@@ -348,7 +355,7 @@ window.addEventListener("load",function(){ var t=window.Telegram&&window.Telegra
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-<script src="tg.js" defer></script>
-<script src="winter.js" defer></script>
+<script src="tg.js?v=2" defer></script>
+<script src="winter.js?v=2" defer></script>
 </body>
 </html>

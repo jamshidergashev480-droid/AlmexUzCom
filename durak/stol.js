@@ -38,7 +38,7 @@ const keyin=(ms,f)=>{ clearTimeout(soat); soat=setTimeout(f,ms); };
 
 /* qo'ldagi kartalar: tugmalar qayta yasalmaydi, surilgani silliq siljiydi, yangi suzilgani kolodadan uchib keladi */
 function qolChiz(q,bosildi,holati){
-  const Q=$("qol"), keng=Math.min(620,$("oyin").clientWidth-28), qat=q.length>9?2:1, bir=Math.ceil(q.length/qat)||1, boy=innerHeight<610?66:innerHeight>820?innerWidth>700?112:92:80, w=Math.min(qat>1?boy*.84:boy,(keng-27)/4);
+  const Q=$("qol"), yotiq=innerWidth>=640&&innerHeight<=540, keng=yotiq?Math.max(240,Math.min(312,Q.clientWidth||312)):Math.min(620,$("oyin").clientWidth-28), qat=q.length>9?2:1, bir=Math.ceil(q.length/qat)||1, boy=innerHeight<610?66:innerHeight>820?innerWidth>700?112:92:80, w=Math.min(qat>1?boy*.84:boy,(keng-27)/4);
   Q.style.setProperty("--w",w+"px"); Q.style.setProperty("--s",(bir>1?Math.min(9,(keng-w)/(bir-1)-w):0)+"px");
   const eski=new Map([...Q.querySelectorAll(".karta")].map(e=>[e.dataset.k,e])), joyi=new Map([...eski].map(([k,e])=>[k,e.getBoundingClientRect()])), yangi=[];
   while(Q.children.length<qat) Q.append(el("div","qator")); while(Q.children.length>qat) Q.lastChild.remove();
@@ -286,7 +286,7 @@ function qaytarT(){ if(!o.tarix||!o.tarix.length||o.tugadi) return; tit(); fikrI
 function qadamT(){
   if(!o||onl) return; if(o.tugadi) return keyin(700,natijaT); if(o.navbat===MEN) return;
   const id=++fikrId, bosh=Date.now(), x={id,tur:o.tur,h:o.h,d:o.daraja||2}, tayyor=m=>{ if(id!==fikrId||!bT()||onl||o.tugadi||!m) return; keyin(Math.max(0,520-(Date.now()-bosh)),()=>{ if(id!==fikrId||!bT()||o.navbat===MEN) return; Taxta.harakat(o,1,{t:"yur",y:m.y,p:m.p}); if(o.oxirgi.o.length&&o.tur==="shaxmat") botGap(1); saqla(); chizT(); qadamT(); }); };
-  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=13"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
+  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=14"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
 }
 const farzinTanla=l=>new Promise(ok=>{ const q=el("div","otq farz"), rang=o.oq===MEN?1:-1; q.append(...l.map(p=>{ const b=el("button"); b.innerHTML=Doska.rasm("shaxmat",p*rang); b.setAttribute("aria-label",["","","ot","fil","rux","farzin"][p]); b.onclick=()=>{ yop(); ok(p); }; return b; })); oyna(el("h2","","Piyoda nimaga aylansin?"),q,tugma("← Orqaga",()=>{ yop(); ok(0); })); oynaTur="savol"; savolYoq=()=>ok(0); });
 function natijaT(){
@@ -499,7 +499,7 @@ $("nech").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; tit();
 $("botlar").onclick=()=>{ tit(); turT()?darajaOyna():boshla(tanN); };
 $("dost").onclick=()=>{ tit(); if(!TGDA) return telegramda(); o=null; sora({t:"och",n:turT()?2:tanN,tur,daq:tanD}); };
 $("davom").onclick=ochStol; $("qoidaOch").onclick=qoida; $("tokenOch").onclick=tokenOyna;
-if(T&&T.initData) try{ T.BackButton.show(); T.BackButton.onClick(orqaga); T.setHeaderColor("#0b1512"); T.setBackgroundColor("#0b1512"); T.enableClosingConfirmation(); }catch(e){}
+if(T&&T.initData) try{ T.BackButton.show(); T.BackButton.onClick(orqaga); T.setHeaderColor("#24349c"); T.setBackgroundColor("#0b1346"); T.enableClosingConfirmation(); }catch(e){}
 if(T&&T.initData) Tovush.toliq();
 $("reyting").hidden=!TGDA;
 $("reyting").onclick=()=>{ tit(); sora({t:"reyting"}); };
