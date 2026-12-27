@@ -88,12 +88,12 @@ const kuch=o=>{ if(!o) return 0; o.a.getByteTimeDomainData(o.d); let k=0; for(co
 function pcOl(vid){
   let x=pclar.get(vid); if(x) return x;
   const pc=new RTCPeerConnection({iceServers:ice}), audio=new Audio(); audio.autoplay=true; audio.setAttribute("playsinline",""); audio.muted=jim.has(vid);
-  x={pc,audio,muloyim:menVid>vid,qil:false,rad:false,nav:Promise.resolve(),kand:[],olch:null}; pclar.set(vid,x);
+  x={pc,audio,muloyim:menVid>vid,qil:false,rad:false,nav:Promise.resolve(),kand:[],pending:[],olch:null}; pclar.set(vid,x);
   const yub=d=>{ if(pclar.get(vid)===x) jonat({t:"rtc",vid,d}); };
-  pc.onicecandidate=e=>{ if(!e.candidate) return; x.kand.push(e.candidate.toJSON()); if(x.kand.length===1) setTimeout(()=>{ yub({ice:x.kand.splice(0,20)}); },120); };
+  pc.onicecandidate=e=>{ if(!e.candidate) return; x.kand.push(e.candidate.toJSON()); if(x.kand.length===1) setTimeout(()=>{ yub({ice:x.kand.splice(0)}); },120); };
   pc.onnegotiationneeded=async()=>{ try{ x.qil=true; await pc.setLocalDescription(); yub({sdp:pc.localDescription}); }catch(e){} finally{ x.qil=false; } };
   pc.ontrack=e=>{ const s=e.streams[0]||new MediaStream([e.track]); audio.srcObject=s; const c=()=>audio.play().catch(()=>document.addEventListener("pointerdown",c,{once:true})); c(); x.olch=olchagich(s); };
-  pc.onconnectionstatechange=()=>{ if(pc.connectionState!=="failed") return; if(!x.qayta){ x.qayta=true; pc.restartIce(); } else { const p=joyV(vid); if(p>0&&(yoq||onl().joylar[p].mik)) b.xabar(ism(p)+" bilan ovoz ulanmadi"); } };
+  pc.onconnectionstatechange=()=>{ if(pc.connectionState==="connected")x.qayta=0; if(pc.connectionState!=="failed") return; if((x.qayta||0)<3&&pc.restartIce){ x.qayta=(x.qayta||0)+1; setTimeout(()=>{if(pclar.get(vid)===x&&pc.connectionState==="failed")pc.restartIce()},300*x.qayta); } else { const p=joyV(vid); if(p>0&&(yoq||onl().joylar[p].mik)) b.xabar(ism(p)+" bilan ovoz ulanmadi"); } };
   if(oqim) oqim.getTracks().forEach(t=>pc.addTrack(t,oqim));
   return x;
 }
@@ -102,8 +102,8 @@ function rtc(m){
   if(!m.d||joyV(m.vid)<1) return; const x=pcOl(m.vid), pc=x.pc;
   x.nav=x.nav.then(async()=>{
     if(m.d.sdp){ const s=m.d.sdp, t=s.type==="offer"&&(x.qil||pc.signalingState!=="stable"); x.rad=!x.muloyim&&t; if(x.rad) return;
-      await pc.setRemoteDescription(s); if(s.type==="offer"){ await pc.setLocalDescription(); jonat({t:"rtc",vid:m.vid,d:{sdp:pc.localDescription}}); } }
-    else for(const k of m.d.ice||[]) try{ await pc.addIceCandidate(k); }catch(e){ }
+      await pc.setRemoteDescription(s); for(const k of x.pending.splice(0))await pc.addIceCandidate(k).catch(()=>{}); if(s.type==="offer"){ await pc.setLocalDescription(); jonat({t:"rtc",vid:m.vid,d:{sdp:pc.localDescription}}); } }
+    else for(const k of m.d.ice||[]) try{ if(!pc.remoteDescription){if(x.pending.length<48)x.pending.push(k)}else await pc.addIceCandidate(k); }catch(e){ }
   }).catch(()=>{});
 }
 async function mikBos(){
@@ -135,8 +135,30 @@ setInterval(()=>{
   pclar.forEach((x,vid)=>{ const g=kuch(x.olch)>.02, p=joyV(vid), e=p>0&&joyEl(p); g?gapir.add(vid):gapir.delete(vid); if(e) e.classList.toggle("gap",g); });
 },140);
 
-return { asbob, uchir, konfetti, odamOyna, yangila, belgila, yozYop, tozala:()=>$("fx").replaceChildren(), yozOchiq:()=>!varaq.hidden, iceQoy:a=>{ if(Array.isArray(a)) ice=a; },
+let probe=null, testId=0;
+function stopTest(){
+  testId++;
+  if(!probe)return;
+  clearInterval(probe.timer);probe.meter?.m.disconnect();
+  if(probe.private)probe.stream.getTracks().forEach(t=>t.stop());
+  probe=null;
+}
+async function sinov(){
+  const info=el("p","","Ruxsat kutilmoqda…"),bar=el("meter","meter");bar.max=1;
+  oyna(el("h2","","Mikrofon"),info,bar,tugma("Yopish",yop,true));
+  const id=testId,local=!oqim;
+  try{
+    const stream=oqim||await navigator.mediaDevices.getUserMedia({audio:true});
+    if(testId!==id){if(local)stream.getTracks().forEach(t=>t.stop());return}
+    const meter=olchagich(stream);
+    probe={private:local,stream,meter,timer:setInterval(()=>{bar.value=Math.min(1,kuch(meter)*5)},100)};
+    info.textContent=!local&&!yoq?"Mikrofon o‘chiq. Stolda yoqing.":local?"Gapirib ko‘ring. Bu sinovdagi ovoz boshqalarga yuborilmaydi.":"Ovoz stoldagilarga uzatilmoqda.";
+    setTimeout(()=>{if(id===testId){stopTest();info.textContent="Sinov tugadi."}},12000)
+  }catch{if(id===testId)info.textContent="Mikrofonni ochib bo‘lmadi. Ruxsatni tekshiring."}
+}
+window.addEventListener("pagehide",()=>{stopTest();ovozYop()});
+return { sinov,stopTest,asbob, uchir, konfetti, odamOyna, yangila, belgila, yozYop, tozala:()=>$("fx").replaceChildren(), yozOchiq:()=>!varaq.hidden, iceQoy:a=>{ if(Array.isArray(a)) ice=a; },
   qoy(ota){ if(asbob.parentNode!==ota){ ota.append(asbob); reakO.hidden=true; } mikB.hidden=yozB.hidden=!onl(); },
   keldi(m){ if(m.t==="reak") keldiReak(m); else if(m.t==="yoz") keldiYoz(m); else if(m.t==="rtc") rtc(m); else if(m.t==="gaplar"){ royxat.replaceChildren(); m.a.forEach(x=>qosh(x.ism,x.m,x.men)); bosh(); } },
-  tugat(){ ovozYop(); yozYop(); jim.clear(); royxat.replaceChildren(); bosh(); oqilmagan=0; soni.hidden=true; $("fx").replaceChildren(); } };
+  tugat(){ stopTest();ovozYop(); yozYop(); jim.clear(); royxat.replaceChildren(); bosh(); oqilmagan=0; soni.hidden=true; $("fx").replaceChildren(); } };
 };

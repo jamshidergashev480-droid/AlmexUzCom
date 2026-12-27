@@ -32,17 +32,17 @@
   }
   function suz(o,r=Math.random){
     const k=aralash(MAST.flatMap(m=>KUCH.map(q=>m+q)),r);
-    o.qol++; o.qollar=Array.from({length:o.n},()=>[]);
+    o.vn=(o.vn||0)+1; o.qol++; o.qollar=Array.from({length:o.n},()=>[]);
     for(let i=0;i<TOLA;i++) for(let p=0;p<o.n;p++) o.qollar[p].push(k.pop());
-    o.koloda=k; o.kozirKarta=k[0]; o.kozir=mast(k[0]);          // ochilgan karta koloda tagida, oxirida olinadi
+    o.koloda=k; o.oxirgiOlgan=-1; o.kozirKarta=k[0]; o.kozir=mast(k[0]);          // ochilgan karta koloda tagida, oxirida olinadi
     o.navbat=o.yuruvchi=o.boshlovchi; o.stol=[]; o.eng=-1;
     o.yigilgan=Array.from({length:tarafSoni(o.n)},()=>[]); o.olgan=Array(tarafSoni(o.n)).fill(0);
-    o.korilgan=[]; o.natija=null; o.tugadi=false;
+    o.tashlangan=o.qollar.map(()=>[]); o.korilgan=[]; o.natija=null; o.tugadi=false;
     return o;
   }
   function chiqar(o,p,k){
     const q=o.qollar[p]; if(new Set(k).size!==k.length||!k.every(x=>q.includes(x))) throw Error("bunday karta yo'q");
-    o.qollar[p]=q.filter(x=>!k.includes(x));
+    o.vn=(o.vn||0)+1; o.qollar[p]=q.filter(x=>!k.includes(x));
   }
   function yur(o,p,k){
     if(o.tugadi||o.stol.length||p!==o.navbat) throw Error("navbat emas");
@@ -54,14 +54,14 @@
     const e=o.stol[o.eng].k; if(k.length!==e.length) throw Error("karta soni mos emas");
     let t=[...k];
     if(ur){ t=juftla(k,e,o.kozir); if(!t) throw Error("ura olmaydi"); }
-    chiqar(o,p,k); o.stol.push({p,k:t,urdi:!!ur}); if(ur){ o.eng=o.stol.length-1; o.korilgan.push(...t); }
+    chiqar(o,p,k); if(!ur&&o.tashlangan) o.tashlangan[p].push(...k); o.stol.push({p,k:t,urdi:!!ur}); if(ur){ o.eng=o.stol.length-1; o.korilgan.push(...t); }
     o.navbat=(p+1)%o.n;
   }
   function yig(o){
     if(o.stol.length!==o.n) throw Error("hali tugamagan");
-    const g=o.stol[o.eng].p, t=taraf(o,g);
+    o.vn=(o.vn||0)+1; const g=o.stol[o.eng].p, t=taraf(o,g);
     o.yigilgan[t].push(...o.stol.flatMap(x=>x.k)); o.olgan[t]++; o.stol=[]; o.eng=-1;
-    while(o.koloda.length&&o.qollar[g].length<TOLA) for(let i=0;i<o.n&&o.koloda.length;i++) o.qollar[(g+i)%o.n].push(o.koloda.pop());
+    while(o.koloda.length&&o.qollar[g].length<TOLA) for(let i=0;i<o.n&&o.koloda.length;i++) { o.oxirgiOlgan=(g+i)%o.n; o.qollar[o.oxirgiOlgan].push(o.koloda.pop()); }
     o.navbat=o.yuruvchi=g;
     if(o.qollar.every(q=>!q.length)) hisobla(o,g);
     return g;
@@ -89,23 +89,85 @@
   /* Bot: faqat o'z qo'lini va ochiq tushgan kartalarni biladi. Boshqalarning qo'lini taxminiy suzib ko'radi. */
   function bot(o,p,r=Math.random){
     const meniki=o.qollar[p], kz=o.kozir, T=taraf(o,p);
-    const bil=new Set([...meniki,...o.korilgan]), nomalum=MAST.flatMap(m=>KUCH.map(q=>m+q)).filter(k=>!bil.has(k));
-    const saqla=k=>(mast(k)===kz?3.5+kuch(k)*.55:kuch(k)>=7?2.2:kuch(k)*.12);   // kartani qo'lda ushlab turish qadri
+    const bil=new Set([...meniki,...o.korilgan,...(o.tashlangan?.[p]||[]),...(o.koloda.length?[o.kozirKarta]:[])]), nomalum=MAST.flatMap(m=>KUCH.map(q=>m+q)).filter(k=>!bil.has(k));
+    const danger=o.jarima[T]>=8, late=o.koloda.length<=o.n*2;
+    const saqla=k=>(late?.45:1)*(mast(k)===kz?6+kuch(k)*2.5:kuch(k)>=7?8:kuch(k)*.12);   // kartani qo'lda ushlab turish qadri
     const ushlaydi=(k,kimlar)=>{                                                   // shu kartalar oxirigacha turib berishi ehtimoli
       const raqib=kimlar.filter(x=>taraf(o,x)!==T); if(!raqib.length) return 1;
-      let ok=0; const N=36;
+      let ok=0; const N=o.koloda.length?56:96;
       for(let i=0;i<N;i++){
-        const h=aralash([...nomalum],r); let j=0;
+        const h=aralash([...nomalum],r);
+        if(!o.koloda.length&&h.includes(o.kozirKarta)){
+          // The bottom card went to the last player to draw. Only constrain a known holder.
+          const pos=h.indexOf(o.kozirKarta), holder=raqib.indexOf(o.oxirgiOlgan);
+          if(holder>=0&&o.qollar[o.oxirgiOlgan].length){
+            const to=raqib.slice(0,holder).reduce((s,x)=>s+o.qollar[x].length,0);
+            [h[pos],h[to]]=[h[to],h[pos]];
+          }
+        }
+        let j=0;
         if(!raqib.some(x=>{ const q=h.slice(j,j+=o.qollar[x].length); return toplam(q,k.length).some(t=>juftla(t,k,kz)); })) ok++;
       }
       return ok/N;
     };
-    const keyin=[]; for(let i=1;i<o.n-o.stol.length;i++) keyin.push((p+i)%o.n);
     let eng=null; const sina=(b,x)=>{ b+=r()*.4; if(!eng||b>eng.b) eng={b,...x}; };
+    // Two-seat endgame: sample possible hands using only public cards and our own discards.
+    if(o.n===2&&!o.koloda.length&&meniki.length>1){
+      const enemy=1-p, known=o.oxirgiOlgan===enemy&&nomalum.includes(o.kozirKarta)?[o.kozirKarta]:[];
+      const pool=nomalum.filter(k=>!known.includes(k)), deals=[];
+      const need=o.qollar[enemy].length-known.length;
+      if(need>=0&&need<=pool.length){
+        for(let i=0;i<(need===pool.length||!need?1:12);i++)
+          deals.push(known.concat(aralash([...pool],r).slice(0,need)));
+        const lead=q=>MAST.flatMap(m=>{
+          const a=q.filter(k=>mast(k)===m);
+          return a.flatMap((_,i)=>toplam(a,i+1));
+        });
+        const compare=(cards,other,chosen,answer)=>{
+          const worth=jam(chosen)+jam(answer), win=!!juftla(answer,chosen,kz);
+          const a=cards.filter(k=>!chosen.includes(k)), b=other.filter(k=>!answer.includes(k));
+          const keep=worth+solve(a,b);
+          return win?Math.min(keep,-worth-solve(b,a)):keep;
+        };
+        const memo=new Map();
+        function solve(a,b){
+          if(!a.length)return 0;
+          const key=a.join()+"/"+b.join(); if(memo.has(key))return memo.get(key);
+          let best=-Infinity;
+          for(const k of lead(a)){
+            let worst=Infinity;
+            for(const t of toplam(b,k.length)){
+              worst=Math.min(worst,compare(a,b,k,t));
+              if(worst<=best)break;
+            }
+            best=Math.max(best,worst);
+          }
+          memo.set(key,best);return best;
+        }
+        if(!o.stol.length){
+          for(const k of lead(meniki)){
+            let total=0;
+            for(const hand of deals) total+=Math.min(...toplam(hand,k.length).map(t=>compare(meniki,hand,k,t)));
+            sina(total/deals.length,{k});
+          }
+          if(eng)return {tur:"yur",k:eng.k};
+        }else{
+          const leadCards=o.stol[0].k;
+          for(const k of toplam(meniki,leadCards.length)){
+            const a=meniki.filter(x=>!k.includes(x)), worth=jam(k)+jam(leadCards);
+            sina(-worth-deals.reduce((sum,b)=>sum+solve(b,a),0)/deals.length,{k,ur:false});
+            if(juftla(k,leadCards,kz))sina(worth+deals.reduce((sum,b)=>sum+solve(a,b),0)/deals.length,{k,ur:true});
+          }
+          if(eng)return {tur:"javob",k:eng.k,ur:eng.ur};
+        }
+      }
+    }
+    const keyin=[]; for(let i=1;i<o.n-o.stol.length;i++) keyin.push((p+i)%o.n);
+
     if(!o.stol.length){
       for(const m of MAST){ const q=meniki.filter(k=>mast(k)===m);
         for(let s=1;s<=q.length;s++) for(const k of toplam(q,s)){
-          const e=ushlaydi(k,keyin), tik=jam(k)+2.6*s*(o.n-1);
+          const e=ushlaydi(k,keyin), tik=jam(k)*(danger?1.35:1);
           sina((2*e-1)*tik-k.reduce((a,x)=>a+saqla(x),0),{k});
         } }
       return {tur:"yur",k:eng.k};
@@ -115,8 +177,8 @@
     for(const k of toplam(meniki,s)){
       const q=k.reduce((a,x)=>a+saqla(x),0), jm=tik+jam(k);
       const yut=bizniki?tur:keyin.some(x=>taraf(o,x)===T)?.3:0;
-      sina((2*yut-1)*jm-q,{k,ur:false});
-      if(juftla(k,e.k,kz)) sina((2*ushlaydi(k,keyin)-1)*jm-q,{k,ur:true});
+      sina((2*yut-1)*jm-q+(bizniki&&tur>.8?jam(k)*.65:0),{k,ur:false});
+      if(juftla(k,e.k,kz)) sina((2*ushlaydi(k,keyin)-1)*jm-q-(bizniki&&tur>.8?3:0),{k,ur:true});
     }
     return {tur:"javob",k:eng.k,ur:eng.ur};
   }

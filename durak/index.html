@@ -8,9 +8,10 @@
 <meta name="description" content="Kozyol, 108, shashka va shaxmatni do'stlaringiz yoki bot bilan bepul o'ynang. Telegramda ovozli chat, reaksiyalar va reyting bilan.">
 <meta property="og:title" content="Padshax Games: kozyol, 108, shashka, shaxmat">
 <meta property="og:url" content="https://almexuz.com/durak/">
-<meta name="theme-color" content="#24349c">
+<meta name="theme-color" content="#091517">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="stol.css?v=14">
+<link rel="stylesheet" href="stol.css?v=16">
+<link rel="stylesheet" href="club.css?v=16">
 <script>
 // Uch xil kirish: @PadshaxGame boti, Almex sayti Telegram ichida, oddiy brauzer (faqat botlar bilan)
 const UYGA=/[?&]dx=1/.test(location.search)?"/dasturxon/":"/";   // qayerdan kelgan bo'lsa, o'sha yerga qaytadi
@@ -21,24 +22,33 @@ const TAKLIF=!SAYTDAN&&/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param
 <body>
 
 <div id="menyu" class="ekran">
-  <header><button class="back" data-orqaga>← Orqaga</button></header>
+  <header class="brand"><button class="back" aria-label="Orqaga" data-orqaga><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5z M6 21h12"/></svg> PADSHAX <em>GAMES</em></strong>
+    <button data-soz aria-label="Sozlamalar" class="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l.6 3 3 1 2.4 4-2 2 .4 3-3.4 3-2.2-.5L12 21l-4-2 .1-2.2L5 16l-2-4 2.4-2L5 7l3-1z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></button>
+  </header>
   <main class="w">
-    <div class="yelpigich" id="yelpigich" aria-hidden="true"></div>
-    <div class="turlar" role="group" aria-label="O'yin"><button data-tur="kozyol">Kozyol</button><button data-tur="108">108</button><button data-tur="shashka">Shashka</button><button data-tur="shaxmat">Shaxmat</button></div>
+   <div class="showcase">
+    <div class="scene" aria-hidden="true"><div id="yelpigich" class="yelpigich"></div></div>
+    <h1 id="gameName"></h1>
     <p class="izoh" id="turIzoh"></p>
+   </div>
+   <div class="panel">
+    <div class="turlar" role="group" aria-label="O‘yin">
+     <button data-tur="shaxmat">Shaxmat</button><button data-tur="shashka">Shashka</button><button data-tur="108">108</button><button data-tur="kozyol">Kozyol</button>
+    </div>
+    <h3 id="choice"></h3>
     <div class="nech" id="nech" role="group"></div>
-    <button class="btn asosiy" id="dost">Do'stlar bilan</button>
-    <button class="btn" id="botlar">Botlar bilan</button>
     <button class="btn" id="davom" hidden>Davom ettirish</button>
+    <button class="btn asosiy" id="dost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-2a6 4 0 0 0-12 0v2 M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg> Do‘stlar bilan <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    <button class="btn" id="botlar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z M12 8V4m-1-1h2M8.5 13v2m7-2v2M1 12v4m22-4v4"/></svg><span id="botText">Botlar bilan</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
     <div class="past">
-      <button class="yengil" id="qoidaOch">Qoidalar</button>
-      <button class="yengil" id="reyting">Reyting</button>
-      <button class="yengil" data-soz>Sozlamalar</button>
+      <button class="yengil" id="qoidaOch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Qoidalar</button>
+      <button class="yengil" id="reyting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v5c0 10-12 10-12 0z M6 6H2q0 7 5 7m11-7h4q0 7-5 7M12 17v4m-4 0h8"/></svg> Reyting</button>
       <button class="yengil" id="tokenOch" hidden>Botni ulash</button>
     </div>
+   </div>
   </main>
 </div>
-
 <div id="kutish" class="ekran" hidden>
   <header><button class="back" data-orqaga>← Orqaga</button></header>
   <main class="w">
@@ -54,7 +64,7 @@ const TAKLIF=!SAYTDAN&&/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param
 <div id="oyin" class="ekran" hidden>
   <header>
     <button class="back" data-orqaga>← Orqaga</button>
-    <div id="hisob" class="hisob"></div>
+    <button id="record" hidden></button><div id="hisob" class="hisob"></div>
     <button class="dum gear2" data-soz aria-label="Sozlamalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   </header>
   <div id="stol" class="stol">
@@ -80,16 +90,17 @@ const TAKLIF=!SAYTDAN&&/^[A-Z0-9]{6}$/.test(TGU.start_param||"")?TGU.start_param
 <div id="fx" class="fx" aria-hidden="true"></div>
 <div id="fx2" class="fx" aria-hidden="true"></div>
 <div id="xabar" class="xabar" role="status"></div>
-<div id="aloqa" class="aloqa" role="status" hidden>Serverga ulanyapti</div>
+<span id="signal" hidden></span><div id="aloqa" class="aloqa" role="status" hidden>Serverga ulanyapti</div>
 <div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 
 <script src="/tg.js"></script>
-<script src="oyin.js?v=14"></script>
-<script src="o108.js?v=14"></script>
-<script src="taxta.js?v=14"></script>
-<script src="doska.js?v=14"></script>
-<script src="tovush.js?v=14"></script>
-<script src="davra.js?v=14"></script>
-<script src="stol.js?v=14"></script>
+<script src="oyin.js?v=16"></script>
+<script src="o108.js?v=16"></script>
+<script src="taxta.js?v=16"></script>
+<script src="doska.js?v=16"></script>
+<script src="tovush.js?v=16"></script>
+<script src="davra.js?v=16"></script>
+<script src="club.js?v=16"></script>
+<script src="stol.js?v=16"></script>
 </body>
 </html>

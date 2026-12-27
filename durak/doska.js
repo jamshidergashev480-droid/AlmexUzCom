@@ -15,7 +15,7 @@ const rasm=(tur,v)=>tur==="shaxmat"?`<svg viewBox="0 0 45 45" class="${v>0?"oq":
 const kam=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 window.Doska=({ildiz,yurdi,farzin,xato})=>{
-  let ag=false, tur="", list=[], yol=[], sud=null, vn=-1, donalar=new Map(), oz=1;
+  let signature="", ag=false, tur="", list=[], yol=[], sud=null, vn=-1, donalar=new Map(), oz=1;
   const kat=document.createElement("div"), ust=document.createElement("div"); kat.className="kat"; ust.className="ust"; ildiz.append(kat,ust);
   for(let i=0;i<64;i++){ const e=document.createElement("div"); e.className="k"+((((i>>3)+i)&1)?" q":""); kat.append(e); }
   const kor=k=>ag?63-k:k, qoy=(e,k)=>{ const i=kor(k); e.style.transform=`translate(${(i&7)*100}%,${(i>>3)*100}%)`; };
@@ -31,6 +31,9 @@ window.Doska=({ildiz,yurdi,farzin,xato})=>{
   }
   // eski donalarni yangi holatga silliq ko'chirish
   function chiz(b,x){
+    const next=[x.tur,+x.ag,b.join(","),x.list.length,JSON.stringify(x.oxirgi),x.shox].join("/");
+    if(next===signature) {vn=x.vn;return}
+    signature=next;
     const boshqa=x.tur!==tur||x.ag!==ag; tur=x.tur; ag=x.ag; oz=x.oz; ildiz.dataset.tur=tur; if(boshqa||x.vn===0){ ust.replaceChildren(); donalar.clear(); koord(); }
     const yangi=new Map(), eski=donalar, o=x.vn!==vn&&!boshqa?x.oxirgi:null, meniki=o&&o.p===0; vn=x.vn; list=x.list; yol=[]; sud=null;
     if(o){ const f=o.y[0], z=o.y[o.y.length-1], e=eski.get(f); if(e&&!b[f]&&b[z]){ eski.delete(f); yangi.set(z,e); const j=ust.clientWidth/8;
@@ -42,7 +45,7 @@ window.Doska=({ildiz,yurdi,farzin,xato})=>{
     eski.forEach(e=>{ e.classList.add("urildi"); setTimeout(()=>e.remove(),240); }); donalar=yangi; ust.querySelectorAll(".sur").forEach(e=>e.classList.remove("sur")); belgila(x);
   }
   function koord(){ [...kat.children].forEach((e,i)=>{ const k=ag?63-i:i, a=[]; if((i&7)===0) a.push(`<i class="raq">${8-(k>>3)}</i>`); if(i>55) a.push(`<i class="har">${"abcdefgh"[k&7]}</i>`); e.innerHTML=a.join(""); }); }
-  async function tamom(m){ let y=m; if(m.length>1){ const p=await farzin(m.map(x=>x.p)); if(!p||!list.length){ yol=[]; qaytar(m[0].y[0]); return belgila(); } y=m.filter(x=>x.p===p); } list=[]; yurdi(y[0]); }
+  async function tamom(m){ let y=m; if(m.length>1){ const p=await farzin(m.map(x=>x.p)); if(!p||!list.length){ yol=[]; qaytar(m[0].y[0]); return belgila(); } y=m.filter(x=>x.p===p); } signature=""; list=[]; yurdi(y[0]); }
   const qaytar=k=>{ const e=donalar.get(k); if(e) qoy(e,k); };
   function bos(k,suring){
     if(!list.length) return false;
@@ -63,9 +66,9 @@ window.Doska=({ildiz,yurdi,farzin,xato})=>{
     else bos(k); });
   ust.addEventListener("pointermove",e=>{ if(!sud||sud.id!==e.pointerId) return; if(!sud.yurdi&&Math.hypot(e.clientX-sud.x,e.clientY-sud.y)<7) return; sud.yurdi=true; const r=ust.getBoundingClientRect(), j=r.width/8; sud.d.classList.add("sur"); sud.d.style.transform=`translate(${e.clientX-r.left-j/2}px,${e.clientY-r.top-j*(e.pointerType==="touch"?.95:.5)}px) scale(1.18)`; });
   const qoyib=e=>{ if(!sud||sud.id!==e.pointerId) return; const s=sud; sud=null; s.d.classList.remove("sur");
-    if(!s.yurdi){ if(s.bor){ yol=[]; belgila(); } return; } const h=yol[yol.length-1], k=e.type==="pointerup"?qayer(e):-1; if(k<0||k===h||!bos(k,true)){ if(yol.length&&yol[0]!==h||yol.length) qoy(s.d,h); else qoy(s.d,h); if(!yol.length&&list.some(m=>m.y[0]===h)){ yol=[h]; belgila(); } } };
+    if(!s.yurdi){ if(s.bor){ yol=[]; belgila(); } return; } const h=yol[yol.length-1], k=e.type==="pointerup"?qayer(e):-1; if(k<0||k===h||!bos(k,true)){ qoy(s.d,h); if(!yol.length&&list.some(m=>m.y[0]===h)){ yol=[h]; belgila(); } } };
   ust.addEventListener("pointerup",qoyib); ust.addEventListener("pointercancel",qoyib);
-  return {chiz,tozala(){ list=[]; yol=[]; belgila(); }};
+  return {chiz,tozala(){ signature="";list=[]; yol=[]; belgila(); }};
 };
 window.Doska.rasm=rasm;
 })();
