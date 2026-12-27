@@ -286,7 +286,7 @@ function qaytarT(){ if(!o.tarix||!o.tarix.length||o.tugadi) return; tit(); fikrI
 function qadamT(){
   if(!o||onl) return; if(o.tugadi) return keyin(700,natijaT); if(o.navbat===MEN) return;
   const id=++fikrId, bosh=Date.now(), x={id,tur:o.tur,h:o.h,d:o.daraja||2}, tayyor=m=>{ if(id!==fikrId||!bT()||onl||o.tugadi||!m) return; keyin(Math.max(0,520-(Date.now()-bosh)),()=>{ if(id!==fikrId||!bT()||o.navbat===MEN) return; Taxta.harakat(o,1,{t:"yur",y:m.y,p:m.p}); if(o.oxirgi.o.length&&o.tur==="shaxmat") botGap(1); saqla(); chizT(); qadamT(); }); };
-  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=12"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
+  try{ if(!ishchi){ ishchi=new Worker("fikr.js?v=13"); } ishchi.onmessage=e=>{ if(e.data.id===id) tayyor(e.data.m); }; ishchi.onerror=()=>{ ishchi=null; tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d))); }; ishchi.postMessage(x); }catch(e){ keyin(300,()=>tayyor(Taxta.fikr(x.tur,x.h,Math.min(2,x.d)))); }
 }
 const farzinTanla=l=>new Promise(ok=>{ const q=el("div","otq farz"), rang=o.oq===MEN?1:-1; q.append(...l.map(p=>{ const b=el("button"); b.innerHTML=Doska.rasm("shaxmat",p*rang); b.setAttribute("aria-label",["","","ot","fil","rux","farzin"][p]); b.onclick=()=>{ yop(); ok(p); }; return b; })); oyna(el("h2","","Piyoda nimaga aylansin?"),q,tugma("← Orqaga",()=>{ yop(); ok(0); })); oynaTur="savol"; savolYoq=()=>ok(0); });
 function natijaT(){
@@ -460,8 +460,8 @@ function orqaga(){
     if(o&&o.tugadi&&(bT()||(b108()?tamom108():K.kozyollar(o).length))){ o=null; saqla(); return menyu(); }
     return sorov("Rostdan chiqasizmi?","O'yin saqlanadi, keyin davom ettirasiz.",menyu,"Menyuga chiqish",()=>{ molVaqti=false; qadam(); });
   }
-  if(!TGDA) return void(location.href="/");
-  sorov("Rostdan chiqasizmi?",SAYTDAN?"Almex saytiga qaytasiz.":"Padshax Games yopiladi.",()=>{ if(SAYTDAN) location.href="/"; else if(T&&T.initData){ try{ T.disableClosingConfirmation(); }catch(e){} T.close(); } else location.href="/"; },"Chiqish");
+  if(!TGDA) return void(location.href=UYGA);
+  sorov("Rostdan chiqasizmi?",SAYTDAN?"Almex saytiga qaytasiz.":"Padshax Games yopiladi.",()=>{ if(SAYTDAN) location.href=UYGA; else if(T&&T.initData){ try{ T.disableClosingConfirmation(); }catch(e){} T.close(); } else location.href=UYGA; },"Chiqish");
 }
 // oddiy brauzerda do'stlar bilan o'ynab bo'lmaydi: kimligini Telegram tasdiqlaydi
 function telegramda(){ const a=el("a","btn asosiy havola","Telegramda ochish"); a.href=`https://t.me/${BOTIM}?startapp`; a.target="_blank"; a.rel="noopener"; oyna(el("h2","","Do'stlar bilan Telegramda"),el("p","","Do'st chaqirish, ovozli chat va reyting @PadshaxGame botida ishlaydi. Bot bilan shu yerda ham o'ynayverasiz."),a,tugma("← Orqaga",yop)); }
