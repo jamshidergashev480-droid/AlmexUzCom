@@ -454,7 +454,7 @@ if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor(YN ? "#1b2980" : "#1b298
   try{ TG.enableClosingConfirmation() }catch{}   // yopishdan oldin Telegram so'raydi
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
-const DX_GURUH = "https://t.me/+-L13F9oiqVsxMjQy";
+const DX_GURUH = "https://t.me/+3FVQbhhydg9lMzEy";
 const guruhTugma = el("button",{type:"button", id:"guruh", ariaLabel:"Dasturxonchilar guruhi", onclick:()=>openTg(DX_GURUH)}, T("💬 Dasturxonchilar guruhiga qo'shiling"));
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
 const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Mehmon";
