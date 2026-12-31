@@ -753,7 +753,7 @@ async function home(){
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, T("Namuna: mehmonlar kelganda sizniki shunday to'ladi.")),
     r.stats.guests || taklif ? null : p(T("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing.")),
     btn(T("Mening dasturxonim"), ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
-    Date.now() < OCHILISH ? sanoq() : btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold"),
+    Date.now() < OCHILISH ? sanoq(()=>go("#/marosim")) : btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold"),
     r.profil ? null : el("div",{className:"stat"}, son(r.stats.guests,T("mehmon")), son(r.stats.wishes,T("tilak")), son(r.stats.avg,T("o'rtacha ball"))),
     ynGuruh(), ynLavha(), r.profil ? null : borgan, YN ? null : ittifoqTugma(), end(back(orqaga)));
 }
@@ -968,7 +968,7 @@ async function qayta(){
 
 // tilaklar ochilishigacha jonli sanoq (qulfni server ushlab turadi, bu faqat ko'rsatkich)
 const OCHILISH = Date.parse("2027-01-01T00:00:00+05:00");
-function sanoq(){
+function sanoq(ochish){   // ochish berilsa, vaqt tugaganda sanoq o'rniga "Tilaklarni ochish" tugmasi chiqadi
   const katak = t => { const b = el("b",null,""); return [b, el("div",null, b, el("span",null,t))] };
   const qism = [T("kun"),T("soat"),T("daqiqa"),T("soniya")].map(katak);
   const quti = el("div",{className:"sanoq"}, el("p",null,T("Tilaklar ochilishiga")), el("div",null, qism.map(x=>x[1])));
@@ -977,6 +977,7 @@ function sanoq(){
     if(quti.isConnected) ulangan = true; else if(ulangan) return clearInterval(vaqti);
     const s = Math.max(0, Math.floor((OCHILISH - Date.now())/1000));
     [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60].forEach((n,i) => qism[i][0].textContent = String(n).padStart(i?2:1,"0"));
+    if(!s && ochish && quti.isConnected){ clearInterval(vaqti); return quti.replaceWith(btn(T("🎁 Tilaklarni ochish"), ochish, "gold")) }
     quti.hidden = !s;
   };
   const vaqti = setInterval(yur, 1000); yur();
@@ -1045,7 +1046,7 @@ async function marosim(){
     t = await api(`/api/tables/${r.id}`, null, r.key);
   }catch(e){ return failed(e, marosim, orq) }
   if(location.hash!=="#/marosim") return;
-  if(!t.unlocked) return screen(h1(T("Tilaklar hali yopiq 🔒")), sanoq(), end(back(orq)));
+  if(!t.unlocked) return screen(h1(T("Tilaklar hali yopiq 🔒")), sanoq(marosim), end(back(orq)));
   const hamma = [...t.guests, ...(t.arxiv||[])].filter(g=>g.wish);
   const rasmcha = (cls, nom) => el("img",{className:cls, src:`img/konvert-${nom}.webp`, alt:""});
   ["yopiq","ochiq","old"].forEach(n => rasmcha("", n));   // oldindan yuklab turiladi
@@ -1939,7 +1940,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261226b';
+const SAYT_VER = '20261231a';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
