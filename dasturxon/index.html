@@ -1971,7 +1971,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20270101b';
+const SAYT_VER = '20270101d';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
