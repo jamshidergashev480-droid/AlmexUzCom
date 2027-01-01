@@ -387,7 +387,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=18"></script>
+<script src="til/til.js?v=19"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -1035,13 +1035,13 @@ function rasmTugma(id, egasi, note){
   return b;
 }
 
-// 1-yanvar marosimi: tilaklar konvertdan bittalab chiqadi
+// Tilaklar: ro'yxat va konvertdan bittalab ochish. Ochilganlari telefonda eslab qolinadi — keyingi kirishda 0 dan boshlanmaydi
 async function marosim(){
   const orq = ()=>go("#/");
   screen(p(T("Yuklanmoqda...")), end(back(orq)));
-  let t;
+  let t, id;
   try{
-    const r = await profil();
+    const r = await profil(); id = r.id;
     if(!r.id) return go("#/");
     t = await api(`/api/tables/${r.id}`, null, r.key);
   }catch(e){ return failed(e, marosim, orq) }
@@ -1050,21 +1050,39 @@ async function marosim(){
   const hamma = [...t.guests, ...(t.arxiv||[])].filter(g=>g.wish);
   const rasmcha = (cls, nom) => el("img",{className:cls, src:`img/konvert-${nom}.webp`, alt:""});
   ["yopiq","ochiq","old"].forEach(n => rasmcha("", n));   // oldindan yuklab turiladi
+  if(!hamma.length) return screen(h1(T("Bu yil tilak yozilmadi")), p(T("Yangi yil muborak!")), end(back(orq)));
+  const belgi = g => `${g.at||0}|${g.name}|${g.wish.length}`, kalit = `tilak:${id}`;
+  let ochilgan; try{ ochilgan = new Set(JSON.parse(store.get(kalit)||"[]")) }catch{ ochilgan = new Set() }
+  const saqla = () => store.set(kalit, JSON.stringify([...ochilgan]));
+  const yopiq = (dan=0) => { for(let k=0;k<hamma.length;k++){ const i=(dan+k)%hamma.length; if(!ochilgan.has(belgi(hamma[i]))) return i } return -1 };
+  const royxat = () => {
+    if(location.hash!=="#/marosim") return;
+    const qoldi = hamma.filter(g=>!ochilgan.has(belgi(g))).length;
+    screen(h1(T("Tilaklarim")), p(qoldi ? T`${hamma.length} ta tilak, ${qoldi} tasi ochilmagan` : T("Hamma tilaklar ochildi 🎉")),
+      qoldi ? btn(ochilgan.size ? T("🎁 Davom etish") : T("🎁 Tilaklarni ochish"), ()=>och(yopiq()), "gold") : null,
+      qoldi ? btn(T("Hammasini birdan ochish"), ()=>{ hamma.forEach(g=>ochilgan.add(belgi(g))); saqla(); royxat() }) : null,
+      hamma.map((g,i)=>{ const ko = ochilgan.has(belgi(g));
+        return el(ko?"div":"button",{className:"row toliq", ...(ko ? {} : {type:"button", onclick:()=>och(i)})}, el("span",null,`${i+1}.`), yuz(g),
+          el("b",null, g.name, el("small",null, ko ? `💌 ${g.wish}` : T("🎁 Ochish uchun bosing")))) }),
+      end(back(orq)));
+  };
   const och = i => {
     if(location.hash!=="#/marosim") return;
     const g = hamma[i];
-    if(!g) return screen(h1(hamma.length ? T("Hamma tilaklar ochildi 🎉") : T("Bu yil tilak yozilmadi")), p(T("Yangi yil muborak!")),
-      end(hamma.length ? btn(T("Ro'yxatda o'qish"), ()=>go("#/mehmonlar"), "gold") : null, hamma.length ? btn(T("Boshidan ko'rish"), ()=>och(0)) : null, back(orq)));
+    if(!g) return royxat();
     const zarra = Array.from({length:26}, (_,k) => { const z = el("i",{className:"zarra"}); z.style.setProperty("--x", (Math.cos(k*2.4)*(70+k*5))+"px"); z.style.setProperty("--y", (Math.sin(k*2.4)*(60+k*6)-60)+"px"); z.style.setProperty("--d", (k%7)*.04+"s"); return z });
     const xat = el("div",{className:"xat"}, el("p",null,g.wish));
     const konvert = el("button",{type:"button",className:"konvert",onclick:()=>{
-      konvert.classList.add("ochiq"); konvert.disabled = true; amal.hidden = false; yozuv.textContent = "";
+      konvert.classList.add("ochiq"); konvert.disabled = true; yozuv.textContent = "";
+      ochilgan.add(belgi(g)); saqla();
+      const k = yopiq(i+1); if(k>=0) keyin.hidden = false; else royxatga.classList.add("gold");
     }}, rasmcha("orqa","ochiq"), xat, rasmcha("old","old"), rasmcha("yopiq","yopiq"), zarra);
     const yozuv = el("p",null,T("Ochish uchun konvertni bosing"));
-    const amal = btn(i+1<hamma.length ? T("Keyingi tilak") : T("Tugatish"), ()=>och(i+1), "gold"); amal.hidden = true;
-    screen(p(`${i+1} / ${hamma.length}`), el("div",{className:"kimdan"}, yuz(g), el("b",null,T`${g.name}dan`)), konvert, yozuv, end(amal, back(orq)));
+    const keyin = btn(T("Keyingi tilak"), ()=>och(yopiq(i+1)), "gold"); keyin.hidden = true;
+    const royxatga = btn(T("Ro'yxatda o'qish"), royxat);
+    screen(p(`${i+1} / ${hamma.length}`), el("div",{className:"kimdan"}, yuz(g), el("b",null,T`${g.name}dan`)), konvert, yozuv, end(keyin, royxatga, back(royxat)));
   };
-  och(0);
+  royxat();
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -1940,7 +1958,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261231a';
+const SAYT_VER = '20270101a';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
