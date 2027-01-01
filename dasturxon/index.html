@@ -863,6 +863,13 @@ async function reyting(ochiq){
   if(davomi && window.IntersectionObserver) new IntersectionObserver(e => { if(e[0].isIntersecting) yukla() }, {rootMargin:"300px"}).observe(davomi);
 }
 
+// Sayt owneri uchun: boshqa dasturxondagi tilaklarni faqat server ruxsat berganda ko'rsatish.
+function adminTilaklar(t){
+  if(t.isOwner || !t.canReadWishes || !t.unlocked) return null;
+  const tilaklar = [...t.guests, ...(t.arxiv||[])].filter(g=>g.wish);
+  return el("details",null, el("summary",null,T`💌 Tilaklar (${tilaklar.length})`),
+    tilaklar.map(g=>el("div",{className:"row toliq"},yuz(g),el("b",null,g.name,el("small",null,g.wish)))));
+}
 // TOPdagi odamning profili: dasturxoni va layk
 async function topProfil(id){
   const orq = ()=>go("#/top");
@@ -876,7 +883,10 @@ async function topProfil(id){
     const r = await meniki;
     if(r?.id && r.id !== id) return go(`#/top/${r.id}`);
   }
-  if(!t.open && !t.isOwner) return go("#/top");
+  if(!t.open && !t.isOwner){
+    if(!t.canReadWishes) return go("#/top");
+    return screen(h1(T`${t.name} dasturxoni`), adminTilaklar(t), end(back(orq)));
+  }
   const son = (n, s) => el("div",null, n, el("span",null,s));
   const soni = el("b",null,String(t.likes)), xato = p("");
   let bosilgan = t.liked;
@@ -909,6 +919,7 @@ async function topProfil(id){
     }, "mafia"),
     xato,
     sovgaVitrina(t.sovgalar),
+    adminTilaklar(t),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),T("mehmon")), son(soni,T("layk")), son(el("b",null,String(orta)),T("o'rtacha ball"))),
     stolKatta(t.guests, t.isOwner && TG ? ()=>go("#/fon") : ()=>{}, t.fon, t.isOwner && TG ? {onclick:()=>go("#/fon")} : {}),   // o'z dasturxoningni bossang bezagini tanlaysan
     t.isOwner && TG ? el("p",{className:"kichik"},T("Dasturxonni bossangiz, bezagini tanlaysiz")) : null,
@@ -1393,7 +1404,7 @@ async function table(id, key){
   const note = el("p",null,"");
   const pick = g => {
     note.textContent = !g.hasWish ? T`${g.name}: ${g.score}/10, tilak yozmagan`
-      : !t.isOwner ? T`${g.name} tilak qoldirgan 🔒`
+      : !t.isOwner && !t.canReadWishes ? T`${g.name} tilak qoldirgan 🔒`
       : g.wish ? `${g.name}: ${g.wish}` : T`${g.name}ning tilagi 1-yanvar 00:00 da ochiladi 🔒`;
     note.scrollIntoView({block:"nearest"});
   };
@@ -1417,6 +1428,7 @@ async function table(id, key){
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
+      adminTilaklar(t),
       played ? [p(T("Siz bu dasturxonda o'ynab bo'lgansiz")), t.tilakYoq ? btn(T("💌 Tilak qoldirish"), ()=>tilakOyna(id, t.name), "gold") : null]
              : btn(T`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
       TG ? btn(T("🎮 Birga Mafia o'ynash"), async () => {
