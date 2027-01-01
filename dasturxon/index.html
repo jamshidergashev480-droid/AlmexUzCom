@@ -387,7 +387,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=19"></script>
+<script src="til/til.js?v=20"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -500,12 +500,14 @@ const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык
 }}, "🌐 " + TIL.toUpperCase());
 // Silliq o'tish (yangi ko'rinish): ko'rilgan sahifa darrov o'z joyida chiqadi, ma'lumoti orqada yangilanadi;
 // yangi sahifa esa "Yuklanmoqda" miltillamasdan almashadi (eski sahifa xiralashib turadi, 600 ms dan sekin bo'lsagina yozuv chiqadi)
-const KESH = new Map(), IZ = [];
+const KESH = new Map(), IZ = [], TURGAN = new Map();   // TURGAN: har bir sahifa qayeriga tushirilgan edi (orqaga qaytganda o'sha joyidan chiqadi)
+const joyim = () => orqagaQaytdi && TURGAN.get(location.hash) || 0;
 let otish = false, korsat = null, kutVaqt = 0, oynaIz = "";
 const izi = q => q.map(e => { if(!e.querySelector?.(".sanoq") && !e.matches?.(".sanoq")) return e.outerHTML ?? e.textContent; const n = e.cloneNode(true); n.querySelectorAll(".sanoq").forEach(x => x.remove()); return n.matches(".sanoq") ? "" : n.outerHTML }).join("");
 function oynaSaqla(h){
+  if(!kutVaqt) TURGAN.set(h, scrollY);
   clearTimeout(kutVaqt); kutVaqt = 0; app.inert = false; app.classList.remove("kut");
-  if(!korsat && oynaIz && /^#\/(menyu|top|profil|mehmonlar|t\/.+|top\/.+)?$/.test(h) && !app.querySelector(".opt, textarea, .tanlov, .taxt, .parda, .oila, .xatoli")){
+  if(!korsat && oynaIz && /^#\/(menyu|top|profil|mehmonlar|demo|t\/.+|top\/.+)?$/.test(h) && !app.querySelector(".opt, textarea, .tanlov, .taxt, .parda, .oila, .xatoli")){
     KESH.delete(h); KESH.set(h, {oyna:[...app.children], iz:oynaIz, y:scrollY});
     if(KESH.size > 8) KESH.delete(KESH.keys().next().value);
   }
@@ -537,7 +539,7 @@ function screen(...kids){
     const sv = q.flatMap(e => e.matches?.(".sovga") ? [e] : [...(e.querySelectorAll?.(".sovga")||[])]);   // animatsiyasi yuklanib ulgurmagan sovg'alar
     app.querySelectorAll(".sovga").forEach((e,i) => { if(sv[i] && e.querySelector("i")) e.replaceWith(sv[i]) });
   }else{
-    const y = k ? scrollY : 0;
+    const y = k ? scrollY : o ? joyim() : 0;
     app.replaceChildren(...q); scrollTo(0,y);
     if(YN && o && !k) qimir(app, [{opacity:.35},{opacity:1}], {duration:170, easing:"ease-out"});
   }
@@ -764,7 +766,7 @@ const vaqt = ms => {
 };
 // o'z profili: hamma raqamlar, kim ko'rgan, kim layk bosgan, qayerlarga borgan
 async function mening(){
-  const orq = ()=>go("#/");
+  const orq = ()=>go(IZ[IZ.length-2]==="#/menyu" ? "#/menyu" : "#/");
   screen(p(T("Yuklanmoqda...")), end(back(orq)));
   let r;
   const dasturxonim = profil().then(x => x.id ? api(`/api/tables/${x.id}`, null, x.key) : null).catch(()=>null);
@@ -815,6 +817,8 @@ async function mehmonlar(){
 // umumiy statistika va hamma dasturxonlar
 async function reyting(ochiq){
   const orq = ()=>go(topdan);
+  // 50 tadan ko'p ochib tushgan bo'lsa, qaytganda ro'yxat qisqarib joyi yo'qolmasin: o'sha oynaning o'zi qoladi
+  if(ochiq===undefined && korsat && orqagaQaytdi && app.querySelector(".davomi")){ korsat = null; otish = false; app.inert = false; return }
   screen(p(T("Yuklanmoqda...")), end(back(orq)));
   let r;
   try{ r = await api("/api/top", ochiq===undefined ? null : {open:ochiq}) }catch(e){ return failed(e, ()=>reyting(ochiq), orq) }
@@ -839,9 +843,9 @@ async function reyting(ochiq){
     if(band || !davomi.isConnected) return;
     band = true;
     try{
-      const k = await api(`/api/top?from=${soni}`);
+      const k = await apiSorov(`/api/top?from=${soni}`);   // api() emas: sahifa almashsa javob yo'qolib, qaytganda davomi yuklanmay qolardi
       if(davomi.isConnected){
-        davomi.before(...k.top.map((t,i)=>qator(t, soni+i))); soni += k.top.length;
+        davomi.before(...k.top.map((t,i)=>qator(t, soni+i))); soni += k.top.length; app.querySelector(".end")?.classList.add("davomi");
         if(!k.yana || !k.top.length) davomi.remove();
       }
     }catch{ band = false; return }
@@ -913,11 +917,12 @@ async function topProfil(id){
 }
 
 // dasturxon bezagini tanlash
-async function fonTanlash(xabar){
+async function fonTanlash(xabar, r, joy=0){   // r, joy: bitta bezakni ko'rib qaytganda ro'yxat qayta yuklanmaydi va o'sha joyida turadi
   const orq = ortga;
-  screen(p(T("Yuklanmoqda...")), end(back(orq)));
-  let r;
-  try{ r = await api("/api/fon") }catch(e){ return failed(e, fonTanlash, orq) }
+  if(!r){
+    screen(p(T("Yuklanmoqda...")), end(back(orq)));
+    try{ r = await api("/api/fon") }catch(e){ return failed(e, ()=>fonTanlash(), orq) }
+  }
   if(location.hash!=="#/fon") return;
   const karta = (f, nom) => {
     const tanlangan = (r.fon||"oddiy")===f, bor = f==="oddiy" || r.owned.includes(f);
@@ -929,12 +934,13 @@ async function fonTanlash(xabar){
     xabar ? el("p",{className:"err"},xabar) : null,
     el("div",{className:"fonlar"}, karta("oddiy",T("Oddiy")), Object.entries(FONLAR).map(([f,v])=>karta(f, v.nom))),
     end(back(orq)));
+  if(joy) scrollTo(0, joy);
 }
 function fonKorish(f, nom, r, tanlangan, bor){
-  const orq = ()=>fonTanlash(), xato = el("p",{className:"err"});
+  const joy = scrollY, orq = ()=>fonTanlash("", r, joy), xato = el("p",{className:"err"});
   const qil = async buy => {
     amal.disabled = true;
-    try{ await api("/api/fon", {fon:f, buy}); kartam = null; fonTanlash() }
+    try{ await api("/api/fon", {fon:f, buy}); kartam = null; fonTanlash("", null, joy) }
     catch(e){ xato.textContent = e.message; amal.disabled = false }
   };
   const amal = tanlangan ? null : btn(bor ? T("Shu dasturxonni tanlash") : T`Sotib olish: ${r.narx} 💎`, ()=>qil(!bor), "gold");
@@ -1037,7 +1043,7 @@ function rasmTugma(id, egasi, note){
 
 // Tilaklar: ro'yxat va konvertdan bittalab ochish. Ochilganlari telefonda eslab qolinadi — keyingi kirishda 0 dan boshlanmaydi
 async function marosim(){
-  const orq = ()=>go("#/");
+  const orq = ortga;
   screen(p(T("Yuklanmoqda...")), end(back(orq)));
   let t, id;
   try{
@@ -1055,19 +1061,24 @@ async function marosim(){
   let ochilgan; try{ ochilgan = new Set(JSON.parse(store.get(kalit)||"[]")) }catch{ ochilgan = new Set() }
   const saqla = () => store.set(kalit, JSON.stringify([...ochilgan]));
   const yopiq = (dan=0) => { for(let k=0;k<hamma.length;k++){ const i=(dan+k)%hamma.length; if(!ochilgan.has(belgi(hamma[i]))) return i } return -1 };
+  let joy = 0, oxirgi = -1;   // konvertdan qaytganda ro'yxat qolgan joyidan, oxirgi ochilgan odam ko'rinib turadi
   const royxat = () => {
     if(location.hash!=="#/marosim") return;
-    const qoldi = hamma.filter(g=>!ochilgan.has(belgi(g))).length;
-    screen(h1(T("Tilaklarim")), p(qoldi ? T`${hamma.length} ta tilak, ${qoldi} tasi ochilmagan` : T("Hamma tilaklar ochildi 🎉")),
-      qoldi ? btn(ochilgan.size ? T("🎁 Davom etish") : T("🎁 Tilaklarni ochish"), ()=>och(yopiq()), "gold") : null,
-      qoldi ? btn(T("Hammasini birdan ochish"), ()=>{ hamma.forEach(g=>ochilgan.add(belgi(g))); saqla(); royxat() }) : null,
-      hamma.map((g,i)=>{ const ko = ochilgan.has(belgi(g));
-        return el(ko?"div":"button",{className:"row toliq", ...(ko ? {} : {type:"button", onclick:()=>och(i)})}, el("span",null,`${i+1}.`), yuz(g),
-          el("b",null, g.name, el("small",null, ko ? `💌 ${g.wish}` : T("🎁 Ochish uchun bosing")))) }),
+    const qoldi = yopiq()>=0;   // matnlar ro'yxatda hammasi ochiq turadi, konvert faqat xohlaganga
+    screen(h1(T("Tilaklarim")), p(T`${hamma.length} ta tilak`),
+      btn(!qoldi ? T("Boshidan ko'rish") : ochilgan.size ? T("🎁 Davom etish") : T("🎁 Konvertdan bittalab ochish"), ()=>{ if(!qoldi){ ochilgan.clear(); saqla() } och(yopiq()) }, "gold"),
+      hamma.map((g,i)=> el("button",{type:"button",className:"row toliq",onclick:()=>och(i)}, el("span",null,`${i+1}.`), yuz(g),
+        el("b",null, g.name, el("small",null,`💌 ${g.wish}`)))),
       end(back(orq)));
+    if(oxirgi<0) return;
+    scrollTo(0, joy);
+    const qator = app.querySelectorAll(".row.toliq")[oxirgi], r = qator?.getBoundingClientRect(); oxirgi = -1;
+    if(r && (r.top < 70 || r.bottom > innerHeight - 90)) qator.scrollIntoView({block:"center"});
   };
   const och = i => {
     if(location.hash!=="#/marosim") return;
+    if(oxirgi<0) joy = scrollY;
+    oxirgi = i;
     const g = hamma[i];
     if(!g) return royxat();
     const zarra = Array.from({length:26}, (_,k) => { const z = el("i",{className:"zarra"}); z.style.setProperty("--x", (Math.cos(k*2.4)*(70+k*5))+"px"); z.style.setProperty("--y", (Math.sin(k*2.4)*(60+k*6)-60)+"px"); z.style.setProperty("--d", (k%7)*.04+"s"); return z });
@@ -1367,11 +1378,11 @@ async function share(url, text, id){
   openTg(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank");
 }
 async function table(id, key){
-  const retry = ()=>table(id,key);
-  screen(p(T("Yuklanmoqda...")), end(back(()=>go("#/"))));
+  const retry = ()=>table(id,key), orq = ()=>go(/^#\/(menyu|profil)$/.test(IZ[IZ.length-2]||"") ? IZ[IZ.length-2] : "#/");
+  screen(p(T("Yuklanmoqda...")), end(back(orq)));
   let t;
   const meniki = TG ? api("/api/me").catch(()=>null) : null;
-  try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
+  try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, orq) }
   if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
   // o'z dasturxoni deb boshqasi (eski yoki qurilmada kaliti qolgani) ochilsa, akkauntning asosiy dasturxoniga o'tiladi
   if(TG && t.isOwner){
@@ -1401,7 +1412,7 @@ async function table(id, key){
       topList(t.guests),
       TG && t.guests.length ? btn(T`Hamma mehmonlarim va tilaklar (${t.guests.length})`, ()=>go("#/mehmonlar")) : null,
       TG ? btn(T("🔄 Qayta dasturxon taxlash"), ()=>go("#/qayta")) : null,
-      end(btn(T("Yangilash"), retry, "back"), back(()=>go("#/"))));
+      end(btn(T("Yangilash"), retry, "back"), back(orq)));
     sovgaOchilishi(id, t.sovgalar);
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
@@ -1414,7 +1425,7 @@ async function table(id, key){
       }, "mafia") : null,
       TG && t.open ? btn(T("👤 Profil va sovg'a"), ()=>go(`#/top/${id}`)) : null,
       topList(t.guests), el("p",{className:"kichik"},T("Dasturxon egasi kim kirganini ko'radi")),
-      end(btn(T("O'z dasturxoningni och"), ()=>go("#/new"), played && !t.tilakYoq ? "gold" : ""), back(()=>go("#/"))));
+      end(btn(T("O'z dasturxoningni och"), ()=>go("#/new"), played && !t.tilakYoq ? "gold" : ""), back(orq)));
   }
 }
 
@@ -1710,7 +1721,7 @@ const olish = x => { xarid = {kim:"", ozim: x.tur!=="sovga", izoh:"", yashirin:f
 const molOyna = g => olish({tur:"sovga", qiymat:g.kod, nom:g.s[2], narx:g.narx, rasm:() => molRasm(g, "katta")});
 const belgiRasm = b => () => el("div",{className:"sovga katta"}, el("i",null,b));
 function buyurtma(){
-  const orq = ()=>go("#/sovga"), x = xarid;
+  const orq = ()=>go(IZ[IZ.length-2]==="#/menyu" ? "#/menyu" : "#/sovga"), x = xarid;
   if(!x) return orq();
   const menNom = TG?.initDataUnsafe?.user?.username, xato = el("p",{className:"err"},"");
   const quti = el("div",{className:"ol-rasm"});
@@ -1839,13 +1850,14 @@ function ynBosh(){
 const rekBosildi = w => { try{ fetch(API+"/api/rek", {method:"POST", keepalive:true, headers:{"content-type":"application/json", "x-tg":TG.initData}, body:JSON.stringify({w})}).catch(()=>{}) }catch{} };
 let dokonBolim = "sovga";
 async function bozor(){
+  const qayer = otish ? joyim() : 0, orq = ()=>go(IZ.length>1 ? qaytish : "#/menyu");
   const bosh = h1(T("Yaqinlaringizga sovg'a ulashing"));
-  if(!bozorEski) screen(bosh, p(T("Yuklanmoqda...")), end(back(()=>go("#/menyu"))));
+  if(!bozorEski) screen(bosh, p(T("Yuklanmoqda...")), end(back(orq)));
   // oldin ochilgan bo'lsa darrov chiqadi, narxlar orqada yangilanadi
   let r = bozorEski; const yangisi = api("/api/bozor").then(x => bozorEski = x).catch(()=>null);
   if(!r) r = await yangisi;
   if(location.hash!=="#/sovga") return;
-  if(!r) return screen(bosh, p(T("Do'kon hozir ochilmadi. Birozdan keyin qayta urining.")), end(btn(T("Qayta urinish"), bozor, "gold"), back(()=>go("#/menyu"))));
+  if(!r) return screen(bosh, p(T("Do'kon hozir ochilmadi. Birozdan keyin qayta urining.")), end(btn(T("Qayta urinish"), bozor, "gold"), back(orq)));
   const ichi = {
     sovga: () => [el("p",{className:"mn-ism"},T("Haqiqiy Telegram sovg'alari: do'stingizning profilida turadi")),
       el("div",{className:"sovgalar ios"}, yangiOldin(r.sovgalar).map(molga).map(g => el("button",{type:"button",className:"bz",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",{className:"narx"},som(g.narx)))))],
@@ -1865,8 +1877,9 @@ async function bozor(){
   const tana = el("div",{className:"dk-tana"}), seg = el("div",{className:"yn-seg"});
   const chiz = () => { animSupur(); seg.replaceChildren(...[["sovga",T("Sovg'alar")],["stars","Stars"],["premium","Premium"]].map(([k,t]) => btn(t, ()=>{ dokonBolim = k; chiz() }, dokonBolim===k ? "on" : "")));
     tana.replaceChildren(...[ichi[dokonBolim]()].flat(Infinity).filter(Boolean)) };
-  screen(bosh, seg, tana, end(back(()=>go("#/menyu"))));
+  screen(bosh, seg, tana, end(back(orq)));
   chiz();
+  if(qayer) scrollTo(0, qayer);
   yangisi.then(x => { if(x && tana.isConnected && JSON.stringify(x)!==JSON.stringify(r)){ r = x; chiz() } });
 }
 async function saytStat(){
@@ -1958,7 +1971,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20270101a';
+const SAYT_VER = '20270101b';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
