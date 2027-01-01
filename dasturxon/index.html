@@ -166,6 +166,12 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .row.eng{padding:14px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq)}
 .row.eng .yuz{width:48px;height:48px;box-shadow:0 0 0 2px var(--chiroq)}
 .row.toliq small{display:block;margin-top:3px;color:var(--xira);font-weight:400;font-size:13px;white-space:pre-line}
+.tanlov-quti{display:flex;flex-direction:column;gap:12px}
+.tanlov-quti .row{margin:0}
+.tanlov-quti button.tl-amal{width:auto;flex:none;min-height:42px;padding:0 16px;font-size:14px;border-radius:13px}
+.tanlov-quti button.tl-amal.bor{background:#2fbf7133;color:#9df0c0}
+.varaq p.tl-matn{color:var(--sut);font-size:17px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;max-height:45dvh;overflow:auto}
+body.yn button.yn-tanlov{background:linear-gradient(135deg,#8a5a10,#3d2a86)}
 .row.eng small{display:block;color:var(--xira);font-weight:400;font-size:13px}
 .row.eng>span{color:var(--chiroq2);font:600 20px Lora,Georgia,serif}
 .err{color:#ffb4ab}
@@ -387,7 +393,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=20"></script>
+<script src="til/til.js?v=21"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -674,7 +680,7 @@ async function profil(){
 const orqaga = () => YN ? go("#/menyu") : TG ? TG.close() : location.href="/";
 const kirish = () => p(T("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi."));
 
-const boshqaSahifa = () => /^#\/(menyu|sovga|olish|galaktika|sstat|new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(menyu|sovga|olish|galaktika|sstat|tanlov|new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
 // profil kartasi: Telegram rasmi va ismi darrov, olmos va PRO botdan kelganda qo'shiladi
 let kartam;
 async function kartaMalumot(){
@@ -1819,12 +1825,13 @@ function ynBosh(){
   // oxirgi holat eslab qolinadi: karta keyin chiqib, sahifani sakratmasin
   const taklifJoy = el("div",{className:"yn-takjoy"}), taklifQoy = (id, n) => taklifJoy.replaceChildren(...[ynTaklif(id, n)].filter(Boolean));
   const eski = store.get("taklif")?.split(":"); if(eski) taklifQoy(eski[0], +eski[1]);
+  const tanlovJoy = el("div",{className:"yn-takjoy"}, store.get("tanlov") ? tanlovKarta() : null);
   const lenta = el("div",{className:"yn-lenta"}), holat = el("p",null,T("Do'stlaringiz sizni qanchalik biladi?")), och = btn(T("Dasturxonimni ochish"), ()=>go("#/"), "gold");
   const toldir = r => lenta.replaceChildren(...yangiOldin(r).map(molga).map(g => { const b = el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx))); b.style.setProperty("--nur",(YN_NUR[g.kod]||"#8fa9ff")+"88"); return b }));
   const kun = Math.ceil((OCHILISH - Date.now())/86400000);
   const tez = (belgi,nom,fn) => el("button",{type:"button",onclick:fn}, el("i",null,belgi), nom);
   screen(
-    el("div",{className:"yn-bosh"}, el("img",{src:"img/hero.webp",alt:""}), ynQor(12), el("p",null,T`Salom, ${MEN}`), el("strong",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")), holat, och), taklifJoy, ynGuruh(),
+    el("div",{className:"yn-bosh"}, el("img",{src:"img/hero.webp",alt:""}), ynQor(12), el("p",null,T`Salom, ${MEN}`), el("strong",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")), holat, och), taklifJoy, tanlovJoy, ynGuruh(),
     el("div",{className:"yn-sar"}, h2(T("Yaqinlaringizga sovg'a ulashing")), btn(T("Hammasi"), ()=>{ dokonBolim = "sovga"; go("#/sovga") })), lenta,
     el("button",{type:"button",className:"yn-itt yn-uyum",onclick:()=>go("#/galaktika")}, el("div",null, el("b",null,T("Ittifoq shajarasi")), el("small",null,T("Ittifoqlar, mansablar va xarita")),
       el("span",null, ["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))))),
@@ -1834,12 +1841,14 @@ function ynBosh(){
     ynOyinlar(),
     el("div",{className:"yn-tez"},
       tez("📖",T("Rollar"),()=>{ location.href="../roles.html?dx=1" }), tez("📰",T("Yangiliklar"),()=>openTg("https://t.me/almexnews")),
-      egaMi ? tez("📊","Statistika",()=>go("#/sstat")) : null),
+      egaMi ? tez("🏆","Tanlov",()=>go("#/tanlov")) : null, egaMi ? tez("📊","Statistika",()=>go("#/sstat")) : null),
     end(back(()=>TG.close())));
   toldir(bozorEski?.sovgalar);
   api("/api/bozor").then(x => { const yangi = JSON.stringify(x.sovgalar) !== JSON.stringify(bozorEski?.sovgalar); bozorEski = x; if(lenta.isConnected && yangi) toldir(x.sovgalar) })
     .catch(() => { if(lenta.isConnected && !lenta.childElementCount) lenta.replaceWith(btn(T("Sovg'a tanlash"), ()=>go("#/sovga"))) });
   profil().then(r => {
+    if(!r.tanlov !== !tanlovJoy.childElementCount) tanlovJoy.replaceChildren(...(r.tanlov ? [tanlovKarta()] : []));
+    r.tanlov ? store.set("tanlov","1") : store.del("tanlov");
     const n = r.id && r.stats ? r.stats.guests : null, yangi = n !== null && n < TAKLIF_SONI ? `${r.id}:${n}` : "";
     if(n === null) och.textContent = T("O'z dasturxonimni ochaman");
     else if(n) holat.textContent = T`Dasturxoningizda ${n} mehmon va ${r.stats.wishes} tilak bor`;
@@ -1895,10 +1904,55 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
+// tilaklar tanlovi: odam o'z tilagini o'zi qo'shadi; sayt egasi faqat qo'shilganlarini o'qib, g'olibni belgilaydi
+const tanlovKarta = () => el("button",{type:"button",className:"yn-anon yn-tanlov",onclick:()=>go("#/tanlov")}, el("i",null,"🏆"),
+  el("b",null,T("Eng zo'r tilak tanlovi")), el("small",null,T("Do'stingizga yozgan tilagingizni qo'shing, eng zo'rlariga sovg'a beriladi")), el("span",null,T("Qatnashish")));
+async function tanlovlar(){
+  const orq = ortga, yoza = (nom, u) => nom + (u ? ` @${u}` : "");
+  screen(p(T("Yuklanmoqda...")), end(back(orq)));
+  let r; try{ r = await api("/api/tanlov") }catch(e){ return failed(e, tanlovlar, orq) }
+  if(location.hash!=="#/tanlov") return;
+  const xato = el("p",{className:"err"}), quti = el("div",{className:"tanlov-quti"});
+  const ish = async b => { xato.textContent = ""; try{ r = await api("/api/tanlov", b); chiz() }catch(e){ xato.textContent = e.message; xato.scrollIntoView({block:"nearest"}) } };
+  const chiz = () => quti.replaceChildren(...[h1(T("Eng zo'r tilak tanlovi")), ...(r.hakam ? hakam(r.hakam) : []), ...qatnash()].flat(Infinity).filter(Boolean));
+  const qatnash = () => [r.hakam ? h2("Odamlarga shunday ko'rinadi") : null,
+    p(T("Bitta tilagingizni tanlang. Uni sayt egasi o'qiydi va eng zo'rlariga sovg'a beradi.")),
+    el("p",{className:"kichik"},T("Qo'shmagan tilaklaringiz tanlovda ko'rinmaydi")),
+    r.meniki.length ? r.meniki.map(m => { const bor = r.qoshilgan?.id===m.id;
+        return el("div",{className:"row toliq"}, el("b",null, T`${m.kimga}ga`, el("small",null,`💌 ${m.wish}`)),
+          btn(bor ? T("✅ Qo'shilgan") : T("Qo'shish"), ()=>ish(bor ? {ish:"ol"} : {ish:"qosh", id:m.id}), "tl-amal"+(bor?" bor":""))) })
+      : p(T("Siz hali hech kimga tilak yozmagansiz"))];
+  const hakam = h => {
+    const bosh = btn(r.ochiq ? "Tanlovni yopish" : "Hammaga ochish", () => {
+      if(!bosh.dataset.rost){ bosh.dataset.rost = 1; bosh.textContent = r.ochiq ? "Rostdan yopaymi? Yana bosing" : "Hamma ko'radi. Rozimisiz? Yana bosing"; return }
+      ish({ish:"ochiq", on:!r.ochiq}) }, r.ochiq ? "" : "gold");
+    const qator = x => el("button",{type:"button",className:"row toliq",onclick:()=>varaq(x)}, yuz(x), el("b",null, yoza(x.name, x.username), el("small",null,`💌 ${x.wish}`)), x.golib ? el("span",null,"🏆") : null);
+    const yana = h.royxat.length < h.soni ? btn(T("Yana ko'rsatish"), async () => {
+      yana.disabled = true;
+      try{ const k = (await api(`/api/tanlov?from=${h.royxat.length}`)).hakam.royxat; h.royxat.push(...k); yana.before(...k.map(qator)); if(!k.length || h.royxat.length>=h.soni) yana.remove() }catch(e){ xato.textContent = e.message }
+      yana.disabled = false }) : null;
+    return [p(r.ochiq ? "🟢 Tanlov ochiq, hamma ko'ryapti" : "🔒 Tanlov yopiq, faqat siz ko'ryapsiz"), bosh, xato,
+      h2("TOP 5 dasturxon"), h.top5.map((x,i) => el(x.id?"button":"div",{className:"row", ...(x.id ? {type:"button", onclick:()=> x.username ? openTg("https://t.me/"+x.username) : go("#/top/"+x.id)} : {})},
+        el("i",{className:"orin"},["🥇","🥈","🥉"][i]||String(i+1)), yuz({name:x.name||"?",photo:x.photo}), el("b",null, x.name ? yoza(x.name, x.username) : T("Yashirin dasturxon")), el("span",null,T`${x.n} mehmon`))),
+      h2(`Qo'shilgan tilaklar: ${h.soni}` + (h.golib ? `, g'oliblar: ${h.golib}` : "")), h.royxat.length ? h.royxat.map(qator) : p("Hali hech kim qo'shmadi"), yana];
+  };
+  const varaq = x => {
+    const parda = el("div",{className:"parda"}), yop = () => parda.remove(), xt = el("p",{className:"err"});
+    parda.onclick = e => { if(e.target===parda) yop() };
+    const g = btn(x.golib ? "G'oliblikdan olish" : "🏆 G'olib qilish", async () => {
+      g.disabled = true; const y = scrollY;
+      try{ r = await api("/api/tanlov", {ish:"golib", tg:x.tg, on:!x.golib}); yop(); chiz(); scrollTo(0,y) }catch(e){ xt.textContent = e.message; g.disabled = false } }, "asosiy");
+    parda.append(el("div",{className:"varaq ios"}, el("em"), el("h3",null,yoza(x.name, x.username)), el("p",{className:"tl-matn"},x.wish), xt, g,
+      x.username ? btn("Telegramda yozish", ()=>openTg("https://t.me/"+x.username)) : el("p",{className:"kichik"},`Username yo'q, ID: ${x.tg}`), btn(T("Orqaga"), yop, "ikkinchi")));
+    app.append(parda);
+  };
+  chiz();
+  screen(quti, r.hakam ? null : xato, end(back(orq)));
+}
 const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261227a"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
-  document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
+  document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat|tanlov)$/.test(location.hash));
   if(chala && location.hash===chala.hash){
     const {oyna} = chala; chala = null; screen(oyna);
     app.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("tanlandi") });
@@ -1906,7 +1960,7 @@ function route(){
   }
   if(YN) keshdan();
   if(!/^#\/top/.test(location.hash)) topdan = location.hash || "#/";
-  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika|sstat|sovga|olish)$/.test(location.hash)) qaytish = location.hash || "#/";
+  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika|sstat|tanlov|sovga|olish)$/.test(location.hash)) qaytish = location.hash || "#/";
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/galaktika" && shjMi) return galaktikaOch().then(() => window.galaktikaEkran?.());
@@ -1914,6 +1968,7 @@ function route(){
   if(location.hash==="#/sovga" && YN) return bozor();
   if(location.hash==="#/olish" && YN) return buyurtma();
   if(location.hash==="#/sstat" && egaMi) return saytStat();
+  if(location.hash==="#/tanlov" && TG) return tanlovlar();
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
   if(location.hash==="#/profil" && TG) return mening();
@@ -1971,7 +2026,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20270101b';
+const SAYT_VER = '20270101c';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
